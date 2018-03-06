@@ -1,5 +1,3 @@
-# Market Access / Market Potential Analysis
-
 ## Objective 
 The objective of this analysis is to identify, for a range of origin points, what their accessibility relationship is to all of the destination points. The assessed trips can be by car, by bicycle, or on foot. 
 
