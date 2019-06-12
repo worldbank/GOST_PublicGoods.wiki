@@ -19,6 +19,12 @@ The second step is typically more time intensive. In contrast to the first noteb
 - filepaths and filenames
 - the collapse distance. Nodes within this distance from one another will be simplified to a single node. This is helpful for reducing graph complexity when dealing with large geographic areas; in such circumstances, it is not helpful to have many nodes describing a complex junction, for example. 
 
+This final parameter is the numerical one in the line: 
+
+```
+G = CleanNetwork(G, wpath, country, UTM, WGS, 0.5, verbose = False)
+```
+
 ### Modelling movement along the network
 
 ### Constructing estimates
