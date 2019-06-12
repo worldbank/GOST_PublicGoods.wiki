@@ -38,11 +38,16 @@ However, other options exist - if the user prefers an OD-matrix expressed in dis
 
 Finally, at this point, the user might augment the network by adding in extraneous information. This might include modifying travel speed for road roughness / IRI, or preventing travel over some roads if they intersect a flood polygon. Examples of both behaviours can be seen in the Sierra Leone example in the implementations folder (https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations/SierraLeone). 
 
-At this point, the graph object should be considered finalized, and saved using ```gn.save()```. The pickle object created by ```save()``` will serve as the 'record' of the processing. It can be loaded back in using ```networkx's nx.read_gpickle()```.
+At this point, the graph object should be considered finalized, and saved using ```gn.save()```. The pickle object created by ```save()``` will serve as the 'record' of the processing. It can be loaded back in using networkx's ```nx.read_gpickle()```.
 
 ### Modelling movement along the network
 
+Here, we bring in more input data beyond the graph itself. Typically, we need three types of data:
+- The road network (we have just prepared this)
+- Origins: this must ultimately be a point shapefile. However, those points might represent 'real locations' like cities, or homes, or they can represent less tangible locations, e.g. the centroid of grid cells from a raster file. Either way, this process assumes that origins have already been prepared into shapefile, point format. 
+- Destinations: these are usually the points of service or locations we care about assessing the accessibility to in the analysis. These are typically hospitals, schools, ports, city centers, or jobs. 
 
+```gn.pandana_snap()``` is the key function to run in at this stage. Here, we take either the origin or destination file, and bind it on to the graph. This function returns a copy of the input file, but with an additional 'NN' or 'Nearest Node' column, which specifies, for each feature, its nearest node on the road network graph. Journeys are assumed to start from this node location. We can now appreciate that salting the road network in national scale analyses is key to achieving small snapping distances. 
 
 ### Constructing estimates
 
