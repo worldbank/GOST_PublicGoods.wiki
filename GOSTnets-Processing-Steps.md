@@ -49,6 +49,21 @@ Here, we bring in more input data beyond the graph itself. Typically, we need th
 
 ```gn.pandana_snap()``` is the key function to run in at this stage. Here, we take either the origin or destination file, and bind it on to the graph. This function returns a copy of the input file, but with an additional 'NN' or 'Nearest Node' column, which specifies, for each feature, its nearest node on the road network graph. Journeys are assumed to start from this node location. We can now appreciate that salting the road network in national scale analyses is key to achieving small snapping distances. 
 
+Once the origin and destination files have been snapped to the network, we generate two lists - one of the unique origin nodes, and one of the unique destination nodes. These, along with the graph, are the inputs to ```gn.calculate_OD()```, the function which generates the OD matrix. This might look something like this: 
+
+```python
+origins_snapped = gn.pandana_snap(G, origins)
+origins_NN_list = list(set(origins_snapped.NN.unique()))
+
+destinations_snapped = gn.pandana_snap(G, destinations)
+destinations_NN_list = list(set(destinations_snapped.NN.unique()))
+
+fail_value = 9999999
+OD_matrix = gn.calculate_OD(G, origins_NN_list, destinations_NN_list, fail_value)
+```
+
+Here, the fail_value parameter helps to return a value when travel between two nodes cannot be completed. This might occur if the graph has more than one sub-graph, or distinct regions of the network with no links (as might happen on a country with an island or offshore territory).
+
 ### Constructing estimates
 
 ### Generating Outputs
