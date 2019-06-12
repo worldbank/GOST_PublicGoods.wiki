@@ -66,4 +66,14 @@ Here, the fail_value parameter helps to return a value when travel between two n
 
 ### Constructing estimates
 
+**Travel time estimates should not just be the time spent travelling along the network**. The time taken to reach the nearest node on the network to your starting position should also be factored in; as should the time to move from the closest node to the destination to the actual destination itself. These additional periods are 'off-network' travel times that should be reflected to add greater accuracy. 
+
+the ```gn.pandana_snap()``` function also returns a column called 'NN_dist' by default; this is the distance to the nearest node, as identified in the snapping process. If the user provides EPSG codes to translate the data into a UTM projection, the units of this column will be meters. This allows a quick and easy conversion into time, which can be added to the on-network drive time. 
+
+By adding these three times together, we are modelling a person walking in a straight line to the network, then driving along the network with a vehicle, before walking in a straight line from the network to their destination. 
+
+Given that multiple origin points can snap to the same nearest node, it is important to make the 'NN' column the index of the pandas dataframe, then join on the minimum of the OD matrix for that nearest node. In this way, we can build up travel time estimates for each individual _origin_, and not just each _unique nearest node_.
+
+Good examples of this post-processing work can be found in the https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations folder. In both the Sierra Leone and Yemen processing scripts, the relevant notebooks are called 'Generate Results'.
+
 ### Generating Outputs
