@@ -30,15 +30,15 @@ Once these two steps (Extraction and Cleaning) have finished, the user will have
 
 At this point, the user has a number of choices to make about how they use their network. 
 
-Firstly, they should consider whether or not to salt the network, using gn.salt_long_lines(). This function breaks up longer roads ('edges') by adding in nodes along their length at specified intervals. This is useful because it makes 'snapping' more accurate (see section on snapping in 'Modelling movement along the network'). Salting is recommended when doing national-scale analyses, but is superfluous for urban scale analyses. 
+Firstly, they should consider whether or not to salt the network, using ```gn.salt_long_lines()```. This function breaks up longer roads ('edges') by adding in nodes along their length at specified intervals. This is useful because it makes 'snapping' more accurate (see section on snapping in 'Modelling movement along the network'). Salting is recommended when doing national-scale analyses, but is superfluous for urban scale analyses. 
 
-Next, the user will need to add a 'time' property to all graph edges. This is typically done via gn.convert_network_to_time(), and passing an appropriate speed limit dictionary. Options also exist within this function to model walking as opposed to driving, by passing a fixed walking speed for all roads.
+Next, the user will need to add a 'time' property to all graph edges. This is typically done via ```gn.convert_network_to_time()```, and passing an appropriate speed limit dictionary. Options also exist within this function to model walking as opposed to driving, by passing a fixed walking speed for all roads.
 
 However, other options exist - if the user prefers an OD-matrix expressed in distance, they might not add a 'time' property at all (or simply copy the length field as 'time'...). Here, the user might have to write some custom code. 
 
 Finally, at this point, the user might augment the network by adding in extraneous information. This might include modifying travel speed for road roughness / IRI, or preventing travel over some roads if they intersect a flood polygon. Examples of both behaviours can be seen in the Sierra Leone example in the implementations folder (https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations/SierraLeone). 
 
-At this point, the graph object should be considered finalized, and saved using gn.save(). The pickle object created by save() will serve as the 'record' of the processing. It can be loaded back in using networkx's nx.read_gpickle().
+At this point, the graph object should be considered finalized, and saved using ```gn.save()```. The pickle object created by ```save()``` will serve as the 'record' of the processing. It can be loaded back in using ```networkx's nx.read_gpickle()```.
 
 ### Modelling movement along the network
 
