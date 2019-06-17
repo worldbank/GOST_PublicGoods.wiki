@@ -77,3 +77,7 @@ Given that multiple origin points can snap to the same nearest node, it is impor
 Good examples of this post-processing work can be found in the https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations folder. In both the Sierra Leone and Yemen processing scripts, the relevant notebooks are called 'Generate Results'.
 
 ### Generating Outputs
+
+In this step, we pick up the origin-destination matrix, and perform the 'construction' described in the previous step. The best and cleanest example of this is in the Implementations/SierraLeone folder. We load the OD matrix, re-map this to the origin file, add on travel times for the walking sections, and send these straight to a raster in the same script. 
+
+It is in this stage that additional complications can be added, e.g. moderating the walking sections for elevation (see Implementations/Yemen/Yemen_R3_GenerateResults_walking_warfronts.ipynb) 
