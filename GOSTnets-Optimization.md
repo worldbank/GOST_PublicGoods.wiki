@@ -1,1 +1,29 @@
-a
+## Background and Literature
+The use of Geographic Information Systems (GIS) tools to optimize health facility locations has recently received much attention in the literature (Mestre, Oliveira, & Barbosa-Povoa, 2015; Elorza, Moscoso, Blanco, & Gentili, 2018; Ahmadi-Javid, Seyedi, & Syam, 2017). In general, geographic optimization of services fall under two types of problems – continuous or discrete. Under the continuous problem, facilities can be located anywhere in the geographic space, while under the discrete problem, they are located at within a set of candidate locations. GOSTnets Optimization only solves discrete problems. 
+The modeling and analysis of an operations research problem in general, evolves through several stages (Bazarra, Jarvis, & Sherali, 2011). The first phase involves a detailed study of the system, data collection, and the identification of the specific problem that needs to be analyzed. The next step involves representing the problem though a mathematical model. It is important to make sure that the model satisfactorily represents the system being analyzed, while keeping the model mathematically tractable. The next step is to come up with a solution. The proper technique must be selected. After a solution is determined, it can be analyzed, and the problem can possibly be restructured. To apply it to the real world, the solution would be implemented. The solution of problems in this manner is intended as a means of generating alternative solutions to inform the decision-making process and not to replace the decision-maker. 
+
+### Network Location Problem Characteristics
+Network location problems and models may be classified in a number of ways. Below we highlight the most relevant characteristics of network location problems to this study:
+#### Number of Facilities to Locate: 
+In some problems such as the P-median, P-center, and maximum covering problems; the number of facilities to locate are specified. In other cases, such as the set covering problem, the number of facilities is not specified and is part of the model output.
+#### Static Versus Dynamic Location Problems: 
+Static models contain inputs that do not depend on time. In dynamic problems, the models must explicitly include multiple periods of time. Different periods might allow us to capture differences in the amount of demand for different time periods. In dynamic problems, we are concerned not only with the question of where to locate facilities but also with the question of when to invest in new facilities or close existing facilities (Daskin, 2011, p.15)
+#### Single Versus Multiple-Product Models: 
+Single Product models deal with a single homogenous product or service and that all demands are identical. There are cases where a Multiple-Product models can be used to distinguish between different products or services. Multiple products can exiss for the same set of facilities or there can be other cases where products are distinguished by having different demands and facility types.
+#### Capacitated vs. Uncapacitated Facilities: 
+Many facility location models treat facilities as having unlimited capacity. Capacitated facility models impose explicit capacity limits on facilities. In still other cases, the size of a facility is a model output (Daskin, Network and discrete location problems: Models, algorithms and applications, 2011). 
+
+## Methodology
+The network location problems of interest are discrete location problems and can be formulated as linear programming problems in which some of the variables are constrained to take on only integer values. These problems are called integer linear programming problems. An understanding of linear programming is essential to the formulation and solution of many facility location programming problem (Daskin, Network and discrete location problems: Models, algorithms and applications, 2011). The sort of integer linear programming problems that are encountered in network location problems take significantly more computer time in most cases compared to their linear programming counterparts (Daskin, Network and discrete location problems: Models, algorithms and applications, 2011).
+
+## Types of Analysis
+The analysis proposes to use three distinct methodologies from the Location-Allocation literature to optimize the location of health facilities. These are: i) p-median problems; ii) partial set covering problems; and iii) maximal set covering problems. Below we describe each methodology.
+
+### P-Median Problem
+The P-median problem finds the location of (a pre-specified number of) P facilities to minimize the average travel distance (or time) among all demand points and facilities. The P-median problem can take into account the level of demand at each point (e.g. number of people, or the number of visits).
+
+### Partial Set-Covering Problem
+The partial set covering problem can be used to determine the minimum number of facilities and their locations in order to cover a given fraction of the population within a pre-specified maximum distance (or time) coverage.
+
+### The Maximal Covering Location Problem (MCLP)
+Objective: Determine the location of P facilities in order to maximize the demand covered within a pre-specified maximum distance coverage
