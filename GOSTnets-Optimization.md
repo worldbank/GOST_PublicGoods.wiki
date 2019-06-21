@@ -27,3 +27,13 @@ The partial set covering problem can be used to determine the minimum number of 
 
 ### The Maximal Covering Location Problem (MCLP)
 The Maximal Covering Location Problem determines the location of P facilities in order to maximize the demand covered within a pre-specified maximum distance coverage.
+
+## Process
+Like most other OR problems. GOSTnets Optimization involves a data prep phase, then the formulation, and finally the solver.
+
+### Data Prep
+Python based
+
+### Formulation and Solver
+This is written in Python and Julia
+
