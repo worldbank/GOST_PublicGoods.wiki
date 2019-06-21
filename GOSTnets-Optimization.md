@@ -26,4 +26,4 @@ The P-median problem finds the location of (a pre-specified number of) P facilit
 The partial set covering problem can be used to determine the minimum number of facilities and their locations in order to cover a given fraction of the population within a pre-specified maximum distance (or time) coverage.
 
 ### The Maximal Covering Location Problem (MCLP)
-Objective: Determine the location of P facilities in order to maximize the demand covered within a pre-specified maximum distance coverage
+The Maximal Covering Location Problem determines the location of P facilities in order to maximize the demand covered within a pre-specified maximum distance coverage.
