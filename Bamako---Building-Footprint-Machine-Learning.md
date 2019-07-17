@@ -28,4 +28,9 @@ This script takes the attributed building footprints layer, and the training are
 
 Users are encouraged to generate confusion matrices as a means of testing the accuracy of the process thereafter. Visualization of the final predictions can be easily done in QGIS. Note that, due to the limitations of H2O, it is not recommended to try to generate more than 100,000 predictions at a time; however, it is easy enough to break up large building footprint shapefiles into chunks, generate predictions for these chunks, and merge them afterwards, as demonstrated in the Step 2. 
 
+**Sample Output**
+
+Eventually, if all goes well, the user should end up with predictions at the individual building level, per the image below: 
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Bamako%20-%20Building%20Footprint%20Machine%20Learning/Sample%20Output.png)
+
 _last updated by Charlesfox1 on July 17th, 2019_
