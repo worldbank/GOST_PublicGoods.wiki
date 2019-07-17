@@ -1,5 +1,8 @@
 CREDIT: This work was undertaken with Sarah Antos, who had the original idea for this style of analysis
 
+RESOURCES: the scripts referred to here can be found at this location: 
+https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations/Bamako%20-%20Building%20Footprint%20Machine%20Learning 
+
 The objective of this project was to see whether we could train a machine learning algorithm to classify building footprints by income bracket using a small sample of training data. 
 
 The inputs were:
