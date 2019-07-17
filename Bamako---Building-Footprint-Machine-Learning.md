@@ -6,3 +6,6 @@ The inputs were:
 - A DigitalGlobe generated shapefile layer of all building footprints in Bamako
 - A collection of simple shapefiles identifying low, medium, and high income residential regions
 
+The analytical process can be summarized as follows:
+
+![](Implementations/Bamako - Building Footprint Machine Learning/Building Footprint Machine learning process.png)
