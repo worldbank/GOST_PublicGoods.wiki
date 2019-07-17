@@ -8,6 +8,8 @@ The analytical process is summarized below:
 
 Although tools for automatically downloading LandSat scenes do exist (See: Google Earth Engine, others) this script starts from raw tarballs downloaded from the USGS' Earth Explorer site (https://earthexplorer.usgs.gov/). I used LandSat imagery corrected for 'top of atmosphere' reflectance. This means the user DOES NOT have to make adjustments to the imagery beyond RGB histogram balancing.
 
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Bangladesh%20-%20LandSat%20Processing/Earth%20Explorer.JPG)
 
+Imagery downloaded from this site for your AOI will come in a tarball format. Thus, Step 1 involves the unzipping of these tarballs into their original file formats, which are collections of .tifs
 
 _last updated by Charlesfox1 on 17th July 2019_
