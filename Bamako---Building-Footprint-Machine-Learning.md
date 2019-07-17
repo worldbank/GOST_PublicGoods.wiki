@@ -1,4 +1,4 @@
-CREDIT: This work was undertaken with Sarah Antos
+CREDIT: This work was undertaken with Sarah Antos, who had the original idea for this style of analysis
 
 The objective of this project was to see whether we could train a machine learning algorithm to classify building footprints by income bracket using a small sample of training data. 
 
