@@ -8,4 +8,4 @@ The inputs were:
 
 The analytical process can be summarized as follows:
 
-![Alt text](Implementations/Bamako - Building Footprint Machine Learning/Building Footprint Machine learning process.png?raw=true "Title")
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Bamako%20-%20Building%20Footprint%20Machine%20Learning/Building%20Footprint%20Machine%20learning%20process.png)
