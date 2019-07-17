@@ -6,6 +6,8 @@ The analytical process is summarized below:
 
 ![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Bangladesh%20-%20LandSat%20Processing/LandSat%20Imagery%20Processing.png)
 
+Although tools for automatically downloading LandSat scenes do exist (See: Google Earth Engine, others) this script starts from raw tarballs downloaded from the USGS' Earth Explorer site (https://earthexplorer.usgs.gov/). I used LandSat imagery corrected for 'top of atmosphere' reflectance. This means the user DOES NOT have to make adjustments to the imagery beyond RGB histogram balancing.
+
 
 
 _last updated by Charlesfox1 on 17th July 2019_
