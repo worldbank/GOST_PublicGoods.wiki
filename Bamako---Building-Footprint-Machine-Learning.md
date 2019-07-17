@@ -18,10 +18,11 @@ The analytical process can be summarized as follows:
 - count of other buildings within 25 / 50 / 100 meters
 Depending on the size of the footprints file, it can take quite a while to run on a single processor. However, the script has been designed to support multi-threading, so the more cores you have at your disposal, the faster it will run. 
 
+
 **Step 2 - Bamako Machine Learning** - Before running this script, we assume that you, the user, have successfully run Step 1, and that you now have a building footprints layer complete with statistics about each footprint. We also assume you generated some shapefiles as training areas, which intersect some of the buildings and demarcate which income bucket the buildings fall into. 
 
 This script takes the attributed building footprints layer, and the training area shapefiles, and trains 20 machine learning models concurrently using H2O's AutoML (see: http://docs.h2o.ai/h2o/latest-stable/h2o-docs/automl.html). This technology has been selected mainly for ease of use - GOST is not specialized in machine learning deployment. The script will generate 20 models, select the best (in terms of accuracy of prediction - see aml.leaderboard) and then use this best model to generate predictions for the whole layer.
 
 Users are encouraged to generate confusion matrices as a means of testing the accuracy of the process thereafter. Visualization of the final predictions can be easily done in QGIS. Note that, due to the limitations of H2O, it is not recommended to try to generate more than 100,000 predictions at a time; however, it is easy enough to break up large building footprint shapefiles into chunks, generate predictions for these chunks, and merge them afterwards, as demonstrated in the Step 2. 
 
-_author_ Charlesfox1
+_last updated by Charlesfox1 on July 17th, 2019_
