@@ -25,4 +25,8 @@ There are various threshold / variables that can be user customized throughout t
 - matching - boolean. If set to True, this will balance the histogram of each band to that of the reference image. 
 - max_perc - percentile of values to keep when downscaling the raw imagery values to 8-bit, for the purposes of making JPG format images. 
 
+The main thing to modify is the reference image section, which is referred to by the letter 'R' in the script. If you are using a reference image to balance the RGB histogram of other images, set the 'match_pth' variable to the unzipped tarball path containing the reference image. If not, change the 'matching' variable to False in the ProcessImage call. N.B. - the current construction of the script _requires_ a reference image, even if matching is off - feel free to delete the section concerning R in the block entitled 'Process Imagery'.
+
+The other thing to bear in mind is that the .gif generation step comes logically / chronologically after every image has been processed, balanced, and converted to a .jpg. The key variables to adjust in this step are the numerical values which compose the 'duration' list. This is the length of time, in seconds, which each frame appears for in the .gif. The default here is 0.75 seconds per frame, with the first and last set to 5 seconds. 
+
 _last updated by Charlesfox1 on 17th July 2019_
