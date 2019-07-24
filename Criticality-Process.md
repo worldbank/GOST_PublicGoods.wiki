@@ -85,16 +85,28 @@ Percentage of total surplus lost (µ2) – percentage of total surplus lost, ass
 
 
 
-Appendix 1: Retained highway types
+_Appendix 1: Retained highway types_
+
 Any OSM way with the highway tag equal to the following was retained: 
-Highway = [‘motorway’, ’motorway_link’, ’trunk’, ’trunk_link’, ’primary’, ’primary_link’, ’secondary’, ’secondary_link’ ]
-Appendix 2: Assumed travel speeds by highway type (kilometers per hour)
-    'motorway': 80
-    'motorway_link': 65
-    'trunk': 60
-    'trunk_link':50
-    'primary': 50
-    'primary_link':40
-    'secondary': 40
-    'secondary_link':30
+
+Highway = [
+‘motorway’, 
+’motorway_link’, 
+’trunk’, 
+’trunk_link’, 
+’primary’, 
+’primary_link’, 
+’secondary’, 
+’secondary_link’ ]
+
+_Appendix 2: Assumed travel speeds by highway type (kilometers per hour)_
+
+*     'motorway': 80
+*     'motorway_link': 65
+*     'trunk': 60
+*     'trunk_link':50
+*     'primary': 50
+*     'primary_link':40
+*     'secondary': 40
+*     'secondary_link':30
 
