@@ -14,7 +14,7 @@ The purpose of the analysis is to objectively measure the resilience of the prim
 
 **OSM road network pre-processing**
 
-We start from a position of extracting all of the ‘way’ relations in OSM with a ‘highway’ tag in them – the typical notation in OSM for roads. Then, we slice this set of roads by removing any roads not tagged as one of the ‘primary / secondary’ types as listen in Appendix 1. 
+We start from a position of extracting all of the ‘way’ relations in OSM with a ‘highway’ tag in them – the typical notation in OSM for roads. Then, we slice this set of roads by removing any roads not tagged as one of the ‘primary / secondary’ types as listed in Appendix 1. 
 
 At this point, we perform two other cleaning operations.
 
