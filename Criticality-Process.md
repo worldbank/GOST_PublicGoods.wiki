@@ -22,9 +22,13 @@ At this point, we perform two other cleaning operations.
 
 **Diagram 1**
 
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Criticality%20II/Criticality_Diagram1.PNG)
+
 * **Collapsing of complex node objects**. Here we refer to roundabouts and complex junctions.  When analyzing roads at the national scale, minor roads such as slip roads add unnecessary computational complexity. Complex junction objects were simplified by buffering all remaining nodes by a certain distance threshold ([INSERT THRESH PARAM]). Where buffers intersected, the resulting polygon object was defined as a junction area. The centroid of the junction area polygon then replaced the original points (see Diagram 2): 
 
 **Diagram 2**
+
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Criticality%20II/Criticality_Diagram2.PNG)
  
 The remaining edges (roads) and nodes (junctions) were used to generate a graph object (“G”) using the networkx python library. 
 
@@ -38,7 +42,7 @@ The WorldPop raster data were summarized at a chosen administrative level for ea
 
 A simple demand model was constructed to describe the demand for journeys between any two points in the O/D set using the population values and the prepared road network for travel times. Demand for the journey between point A and point B is described by:
 
-〖Demand〗_(A,B)=〖Population〗_(A )× 〖Population〗_B×e^((-ρ×〖Distance〗_(A,B)))
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Criticality%20II/Equation_1.PNG)
 
 Where ρ was set to 1, and 〖Distance〗_(A,B) was the travel time between A and B, expressed as a fraction of the longest travel time between any two points in the O/D set. Demand was then normalized to 100 trips, with the minimum demand set to 1 trip, to ensure all points in the O/D set had at least some demand for the journey between them. This process generated a demand matrix of shape (100,100), with values ranging from 1 – 100, which we call the ‘baseline demand matrix’. The travel time for a hypothetical trip between A and B was also calculated for the O-D set, and also generates a matrix of shape (100,100). This will be referred to as the ‘baseline O-D matrix’.
 
@@ -64,6 +68,9 @@ For each pair of points (A,B) in the O/D set, there are three known pieces of in
 In Diagram 3, the original demand and cost combination (equilibrium E1) for a given trip is expressed as (D1, C1), as modelled on G. If we use the adjusted network G’, the equilibrium is E2, with reduced demand D2 due to a higher trip price C2 (as travel time has increased). The original surplus was given by triangle (aC1E1). Now at equilibrium 2, the area (C1C2E2E1) represents lost surplus. This region is calculated for all trips and summed. This is compared to the sum of area aC1E1 for all trips to identify the percentage reduction in surplus arising from G’. 
 
 **Diagram 3**
+
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Criticality%20II/Criticality_Diagram3.PNG)
+
  
 We used the maximum and minimum values of µ we could find from the literature for each iteration. This generated four more summary statistics for each iteration, bringing the total to 7: 
 
