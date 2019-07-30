@@ -74,5 +74,44 @@ _Economic_
 
 This analysis has two very distinct stages for each city it is run on. 
 * Step 1 - Generate Training Data, Train Classifier, Test Classifier.ipynb - this script sees the generation of a machine learning classifier, which is used in the land cover analysis stage of Step 2. It is crucial for the generation of the statistics relating to park landcover (e.g. pct of park covered by trees, impervious surfaces, etc.)
-* Step 2 - Step 2 - Apply Classifier to Parks, Generate Summary Stats.ipynb -  here, we iterate through each park tagged in OpenStreetMap for the city of interest. We calculate the indicators for each park, and then save down the results as a .csv
+* Step 2 - Apply Classifier to Parks, Generate Summary Stats.ipynb -  here, we iterate through each park tagged in OpenStreetMap for the city of interest. We calculate the indicators for each park, and then save down the results as a .csv
 
+**Step 1**
+
+This is a very tricky process to get the hang of. You will not get it perfect first time! This process aims to train a classifier to recognize landcover of four different types - impervious surface (building, concrete), trees, grass, and water. It searches OpenStreetMap for tagged area polygons in the AOI region which meet these criteria: 
+```
+# for each label type...
+for label in labels: 
+    
+    #...pull down some examples
+    selection, geojson_select, geom_list_selection,UTM_EPSG_code,project_utm,project_wgs = getOSM.get_OSM_polygons(city = city, type_query = label,min_size = dict_size[label], bbox_city = bbox_large_area_float)
+    
+    # only add 'sample_size' number of examples if label is of type forest or grass
+    if label in ['forest','grass']:
+        geom_list_selection_all.extend(geom_list_selection[:sample_size])
+        selection_all = selection_all.append(selection[:sample_size])
+        print('added %s examples for %s' % (len(selection[:sample_size]), label))
+    
+    # only add 'sample_size_b' number of examples if label is of type building or water
+    elif label in ['building','water']:
+        geom_list_selection_all.extend(geom_list_selection[:sample_size_b])
+        selection_all = selection_all.append(selection[:sample_size_b])
+        print('added %s examples for %s' % (len(selection[:sample_size_b]), label))
+```
+Having built up a selection of example geometries (bucket 'selection_all'), it then iterates through these geometries, pulling down the GBDX catalog image that is best for this geometry, and shows this visually to the user:
+
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Georgia%20-%20Urban%20Green%20Space/training%20example.JPG)
+
+The user then enters 'y' to indicate a good sample, or 'n' if this polygon has been mis-drawn in OSM. If 'y', the sample is tagged and added to the training data; otherwise, it is rejected. This process continues for some time, and requires both concentration and patience to get correct. Do not be tempted to rush it. 
+
+Once all training area samples have been checked, the model is trained, and then saved to disk for reference in Step 2. 
+
+**Step 2**
+
+By contrast, this process is very plug-and-play. It reads the trained classifier from disk, and applies it to each park - as well as using other libraries and functions to calculate the indicators discussed above in the 'indicators' section. Thereafter, the park pandas dataframe is saved down to disk for visualization. 
+
+**Note**
+
+The more recent versions of the GCW analysis are even more sophisticated than this. Users are encouraged to refer to and abstract from this code base, but contact GCW for project-scale implementation. 
+
+_last updated by Charles Fox on July 30th, 2019_
