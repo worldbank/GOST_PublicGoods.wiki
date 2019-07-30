@@ -44,7 +44,7 @@ A simple demand model was constructed to describe the demand for journeys betwee
 
 ![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Criticality%20II/Equation_1.PNG)
 
-Where ρ was set to 1, and 〖Distance〗_(A,B) was the travel time between A and B, expressed as a fraction of the longest travel time between any two points in the O/D set. Demand was then normalized to 100 trips, with the minimum demand set to 1 trip, to ensure all points in the O/D set had at least some demand for the journey between them. This process generated a demand matrix of shape (100,100), with values ranging from 1 – 100, which we call the ‘baseline demand matrix’. The travel time for a hypothetical trip between A and B was also calculated for the O-D set, and also generates a matrix of shape (100,100). This will be referred to as the ‘baseline O-D matrix’.
+Where ρ was set to 1, and Distance(A,B) was the travel time between A and B, expressed as a fraction of the longest travel time between any two points in the O/D set. Demand was then normalized to 100 trips, with the minimum demand set to 1 trip, to ensure all points in the O/D set had at least some demand for the journey between them. This process generated a demand matrix of shape (100,100), with values ranging from 1 – 100, which we call the ‘baseline demand matrix’. The travel time for a hypothetical trip between A and B was also calculated for the O-D set, and also generates a matrix of shape (100,100). This will be referred to as the ‘baseline O-D matrix’.
 
 **Main Mechanics**
 
