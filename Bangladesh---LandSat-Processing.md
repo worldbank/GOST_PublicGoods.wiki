@@ -29,4 +29,6 @@ The main thing to modify is the reference image section, which is referred to by
 
 The other thing to bear in mind is that the .gif generation step comes logically / chronologically after every image has been processed, balanced, and converted to a .jpg. The key variables to adjust in this step are the numerical values which compose the 'duration' list. This is the length of time, in seconds, which each frame appears for in the .gif. The default here is 0.75 seconds per frame, with the first and last set to 5 seconds. 
 
+
+
 _last updated by Charlesfox1 on 17th July 2019_
