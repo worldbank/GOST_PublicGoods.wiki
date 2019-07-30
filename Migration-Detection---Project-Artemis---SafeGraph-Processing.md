@@ -23,6 +23,8 @@ The workflow is divided into two sections:-
 * Step 1 - Migration Detection - this is the data science bit, where the SafeGraph records are processed to try to identify instances of individuals migrating.
 * Step 2 - Layer Generation - this much simpler script takes the output of Step 1, and summarizes it using an administrative boundary layer. 
 
+**Step 1**
+
 We work through SafeGraph record summaries to try to define a 'home range' for each user. Large movements in this home range indicate migration. The in-line commentary on Step 1 is very thorough, so to avoid duplication, I will sketch the broad-brush _processing strategy_ of the script. In order, Step 1: 
 * takes as input a folder containing _raw_  SafeGraph user files (one file per unique user - NOT monthly summaries)
 * drops all observations where the location accuracy is too low to be reliable
@@ -59,15 +61,21 @@ A migration is therefore only detected if the following statements are true:
 
 As such, the script should only return a migration result when a person consistently moves in one area, then travels a fair distance away, and starts moving only in that area again - for a period of several days at a time. 
 
+**Step 2**
+
+Step 2 requires the result of Step 1 - namely a dataframe identifying instances of migration (or not) for each user file, plus the centroids of any detected homeranges where a migration occurred (these are discarded in the event of no migration). 
+
+The script makes use of a spatial index to efficiently count the number of migration events by polygon. These counts are matched on to the shapefile, for quick and easy visualization in a GIS. The final layer will include the count of detected migrations out of and into the territory. 
+
 **Privacy** 
 
-GOST has taken several measures to ensure that the derivative product includes no PII: 
+GOST has made every effort to ensure that, unlike the input data, the derivative product includes no PII: 
 * movements are summarized at the daily level - with only the centroid of movement analyzed; 
-* all identifiers (e.g. hashes, user IDs) are discarded early on in the process, with users identified only by a number which cannot be linked back to the original data - this can be seen here: 
+* all identifiers (e.g. hashes, user IDs) in the SafeGraph data are discarded early on during processing, with users identified only by a number which cannot be linked back to the original data - this can be seen here: 
 ```
     # generate a unique ID for each person
     daydf['ID'] = 'person_%s' % i
 ```
-* final products only show the aggregate count of users moving into or out of a polygon - and do not say where within that polygon they move
+* When generating the final product, we match on to the input administrative boundary layer ONLY the _count_ of users moving into or out of a territory - and explicitly NOT their identifier numbers from Step 1, nor the location of their new or old homeranges, nor any other identifiable information - only the count of qualifying events which had their start or end point within that territory. 
 
-
+_last updated by Charles Fox on July 30th, 2019_
