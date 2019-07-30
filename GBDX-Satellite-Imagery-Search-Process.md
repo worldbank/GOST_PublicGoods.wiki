@@ -69,7 +69,7 @@ N.B. if you are trying to download just the bit of the image that is used in the
 ```
 becomes:
 ```
-        cWKT = output.used_scene_region_WKT .iloc[i]
+        cWKT = output.used_scene_region_WKT.iloc[i]
 ```
 
 _last updated by Charles Fox on July 30th 2019_
