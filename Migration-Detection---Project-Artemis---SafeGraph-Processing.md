@@ -27,6 +27,15 @@ We work through SafeGraph record summaries to try to define a 'home range' for e
 * takes as input a folder containing raw SafeGraph user files (one file per unique user)
 * drops all observations where the location accuracy is too low to be reliable
 * generates a daily summary of their movements, with an approximate centroid
-* tries to break their movements history into 'homerange' blocks, based on consecutive daily movements remaining in approximately the same geographic area
-** the controls 
+* tries to break their movements history into 'homerange' blocks, based on consecutive daily movements remaining in approximately the same geographic area. The key variables for this can be seen and set here:
+```
+for fil in files:
+    outs.append(Main(fil, i, hr_daythresh, hr_distthresh, migr_dist_thresh))
+    i+=1
+```
+_hr_daythresh_ - this is the number of consecutive days where the user's movement centroid needs to stay within hr_distthresh of the previous days' in order for the pattern of movement to be declared a homerange. 
+hr_distthresh - this is the level of 'geographic tolerance' for setting a homerange. This should be fairly large - at least a kilometer - otherwise the rate of false positive errors will increase
+migr_dist_thresh - this is the distance by which the new homerange must move in order to be declared a migration. The default for this is 50km. 
+
+
 
