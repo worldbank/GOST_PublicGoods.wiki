@@ -14,16 +14,39 @@ The following diagram summarises the workflow:
 
 ![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/GBDX%20-%20Satelite%20Imagery%20Search/GBDX%20Satellite%20Imagery%20Search.png)
 
-In short, there are two bodies of variables which need to be customized by a new user: 
-* Categorical Screening Parameters - these parameters are the 
+The work by downloading all potentially overlapping images, discarding those that are not of value, and ranking the remainder in preference order as defined by the user. 
+
+Thus, there are two bodies of variables which need to be customized by a new user: 
+* Categorical Screening Parameters - these parameters control which images make it through to the ranking stage. The block of code that should be customized is reproduced below. The variable names should be self-explanatory.  
 
 ```
 # Define categorical search parameters
-cutoff_cloud_cover = 2   # images with CC over this threshold discarded
+cutoff_cloud_cover = 2   # images with Cloud cover over this threshold are discarded
 cutoff_overlap = 0     # images with AOI overlap below this threshold discarded. [N.b.: keep small if AOI large.]
 cutoff_date_upper = '1-Jan-19'  # images newer than this date discarded
-cutoff_date_lower = '1-Jan-07'  # images older than this date discarded\
+cutoff_date_lower = '1-Jan-07'  # images older than this date discarded
 cutoff_nadir = 30 # Images at nadir angles greater than threshold discarded
 cutoff_pan_res = 1 # Images below this resolution discarded
 accepted_bands = ['PAN_MS1','PAN_MS1_MS2'] #  Images with any other band entry discarded
+```
+
+* Ranking Parameters - retained images are ranked according to various criteria. Each image is given 'points' for how far away it is from optimal (We define the optimal resolution, date and nadir in the first bit of the ranking process). Then, we rank the images by how many points they have (points are bad - lowest total wins). 
+
+In addition to defining the 'optimal' values for date, resolution and nadir, users are required to set their preference weights. These must sum to 1. In the example code block below, we equally weight cloud cover, overlap with the AOI, date, nadir and resolution. However, if we did not care about how recent the image was and just wanted the optically best image, we might set the date weighting lower - and redistribute its 0.2 so that all other weights had a value of 0.25, for example. The user is encouraged to think critically about the tradeoffs they are making when selecting 'good' and 'bad' images. 
+
+```
+# Define continuous image ranking preferences
+optimal_date =  '1-Jan-19' # Optimal date (enter as dd-mmm-yy)
+optimal_pan_res = 0.4 # Optimal pan resolution, metres
+optimal_nadir = 0 # optimal image angle. 0 = vertical
+
+# Define continuous image ranking preference weights. Must sum to 1.
+# If user cares more about scenes being current, up the 'date' weighting at expense of other categories, for example.
+pref_weights = {
+    'cloud_cover': 0.2,
+    'overlap':0.2,
+    'date': 0.2,
+    'nadir': 0.2,
+    'resolution': 0.2
+    }
 ```
