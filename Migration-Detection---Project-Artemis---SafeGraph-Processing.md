@@ -3,6 +3,8 @@
 This article refers to the scripts held here: 
 https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations/Project%20Artemis%20-%20SafeGraph%20processing
 
+Note - Attempt 1.ipynb used a different (read: worse) methodology to identify migrations. As such, it is included in the codebase only for reference, and to provide a source of useful code snippets for general recycling. It is not the process we describe below. 
+
 **Credits**
 
 Once again, thanks to Ben Stewart for his general help with this project.
