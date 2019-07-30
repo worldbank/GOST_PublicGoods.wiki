@@ -11,10 +11,10 @@ Once again, thanks to Ben Stewart for his general help with this project.
 
 **Objective**
 
-Project Artemis aims to devise a famine early warning system for Africa. This effort is broad based, with research on several fronts. One idea was that migration patterns might be able to act as a signal for famine - with people fleeing areas with no food. The team wanted to use SafeGraph data, with its high refresh rate, to help detect instances in migration. 
+Project Artemis aims to devise a famine early warning system for Africa. This effort is broad based, with research on several fronts. One idea was that migration patterns might act as a signal for famine - with vulnerable people fleeing areas with no food. The team wanted to use SafeGraph data, with its high refresh rate, to help detect instances in migration. 
 
 **Inputs**
-* SafeGraph dataset - SafeGraph (https://www.safegraph.com/) offer a dataset of anonymised, real-time user locations gathered from the Location Services of users' smartphones. Location data is gathered from more than 70 apps, and repackaged into a single dataset describing the locations of people. Timestamp and location accuracy varies wildly from user to user, due to the variety of handsets, infrastructure and behavior exhibited by the many thousands of users.  
+* SafeGraph dataset - SafeGraph (https://www.safegraph.com/) offer a dataset of anonymised, real-time user locations gathered from the Location Services of users' smartphones. Location data is gathered from more than 70 apps, and repackaged into a single dataset describing the locations of people. Timestamp and location accuracy varies wildly from user to user, due to the variety of handsets, infrastructure and behavior exhibited by the many thousands of users. Note also the selection effect at play here - the absolute poorest will not have a smartphone capable of providing location services.
 * Administrative boundary file for summarizing results. 
 
 **Process**
@@ -25,10 +25,10 @@ The workflow is divided into two sections:-
 
 **Step 1**
 
-We work through SafeGraph record summaries to try to define a 'home range' for each user. Large movements in this home range indicate migration. The in-line commentary on Step 1 is very thorough, so to avoid duplication, I will sketch the broad-brush _processing strategy_ of the script. In order, Step 1: 
-* takes as input a folder containing _raw_  SafeGraph user files (one file per unique user - NOT monthly summaries)
-* drops all observations where the location accuracy is too low to be reliable
-* generates a daily summary of the users' movements, with an approximate centroid. This is done in these lines: 
+This script works through SafeGraph record summaries to try to define a 'home range' for each user. Large movements in this home range indicate migration. The in-line commentary on Step 1 is thorough, so to avoid duplication, we sketch the broad-brush _processing strategy_ of the script. In order, Step 1: 
+* Takes as input a folder containing _raw_  SafeGraph user files (one file per unique user - NOT monthly summaries)
+* Drops all observations where the location accuracy is too low to be reliable
+* Generates a daily summary of the users' movements, with an approximate centroid. This is done in these lines: 
 ```
 # grouping function. extracts specific records from passed in dataframe, returns new df.
     def grouper(x):
@@ -56,7 +56,7 @@ _hr_distthresh_- this is the level of 'geographic tolerance' for setting a homer
 _migr_dist_thresh_ - this is the distance by which the new homerange must move in order to be declared a migration. The default for this is 50km. 
 
 A migration is therefore only detected if the following statements are true:
-* At least two homeranges have been defined - distinct areas of movement where the daily centroids of movement remained within _hr_distthresh_ of each other for a minimum of _hr_daythresh_ days at a time;
+* At least two homeranges have been defined - distinct areas of activity where the daily centroids of movement remained within _hr_distthresh_ of each other for a minimum of _hr_daythresh_ days at a time;
 * At least one pair of homeranges is _migr_dist_thresh_ meters away from each other. 
 
 As such, the script should only return a migration result when a person consistently moves in one area, then travels a fair distance away, and starts moving only in that area again - for a period of several days at a time. 
