@@ -4,6 +4,6 @@ This article refers to the scripts here: https://github.com/worldbank/GOST_Publi
 
 **Credits**
 
-This script was developed principally by Green City Watch (GCW) (https://www.greencitywatch.org/), in particular, the highly talented Chris van Diemen and Jim Groot. It was deployed and modified by Charles Fox (GOST) in concert with Chris van Diemen. 
+This script was developed principally by Green City Watch (GCW) (https://www.greencitywatch.org/), in particular, the highly talented coders Chris van Diemen and Jim Groot with guidance from Nadine Galle. It was deployed and modified by Charles Fox (GOST) in concert with Chris van Diemen. 
 
 **Objective**
