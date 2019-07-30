@@ -2,6 +2,8 @@
 
 This page refers to the Jupyter Notebooks here: https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations/GBDX%20-%20Satelite%20Imagery%20Search
 
+This guide will specifically refer to the starter version - ImageSearch_SingleAOI.ipynb. The Multi Point and Mexico examples are iterations / customizations on this basic structure, and should be looked at after getting familiar with the SingeAOI script. 
+
 **Objective**
 
 These scripts aim to search Maxar / DigitalGlobe's GBDX Archive (https://www.digitalglobe.com/products/gbdx) for high quality, 25cm resolution satellite imagery which intersects one or more Areas of Interest (AOIs). In some places, this archive stretches back decades. New images can be ordered up to IDAHO, the digitized 'staging area' for GBDX imagery, and then downloaded OR operated upon using a GBDX task. 
@@ -14,7 +16,7 @@ The following diagram summarises the workflow:
 
 ![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/GBDX%20-%20Satelite%20Imagery%20Search/GBDX%20Satellite%20Imagery%20Search.png)
 
-The work by downloading all potentially overlapping images, discarding those that are not of value, and ranking the remainder in preference order as defined by the user. 
+The workflow begins by downloading the metadata of all potentially overlapping images, discarding those that are not of value, and ranking the remainder in preference order as defined by the user. 
 
 Thus, there are two bodies of variables which need to be customized by a new user: 
 * Categorical Screening Parameters - these parameters control which images make it through to the ranking stage. The block of code that should be customized is reproduced below. The variable names should be self-explanatory.  
@@ -50,3 +52,9 @@ pref_weights = {
     'resolution': 0.2
     }
 ```
+
+After Steps 1 and 2 are complete, there will exist a new file 'Scene_List.csv' (generated in the block entitled 'Output image results .csv' in the Single AOI script). This is the list of ranked images which are useful for the AOI. 
+
+There are two optional processes that can be run with this input: 
+
+* Build composite shape from useful area WKT - This block allows for the generation of a mosaic of imagery over a large AOI. 
