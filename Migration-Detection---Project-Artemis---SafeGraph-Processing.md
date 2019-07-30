@@ -34,8 +34,9 @@ for fil in files:
     i+=1
 ```
 _hr_daythresh_ - this is the number of consecutive days where the user's movement centroid needs to stay within hr_distthresh of the previous days' in order for the pattern of movement to be declared a homerange. 
-hr_distthresh - this is the level of 'geographic tolerance' for setting a homerange. This should be fairly large - at least a kilometer - otherwise the rate of false positive errors will increase
-migr_dist_thresh - this is the distance by which the new homerange must move in order to be declared a migration. The default for this is 50km. 
+
+_hr_distthresh_- this is the level of 'geographic tolerance' for setting a homerange. This should be fairly large - at least a kilometer - otherwise the rate of false positive errors will increase
+_migr_dist_thresh_ - this is the distance by which the new homerange must move in order to be declared a migration. The default for this is 50km. 
 
 
 
