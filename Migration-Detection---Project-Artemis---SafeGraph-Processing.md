@@ -5,7 +5,7 @@ https://github.com/worldbank/GOST_PublicGoods/tree/master/Implementations/Projec
 
 **Credits**
 
-Once again to Ben Stewart for his general help with this project.
+Once again, thanks to Ben Stewart for his general help with this project.
 
 **Objective**
 
@@ -14,8 +14,6 @@ Project Artemis aims to devise a famine early warning system for Africa. This ef
 **Inputs**
 * SafeGraph dataset - SafeGraph (https://www.safegraph.com/) offer a dataset of anonymised, real-time user locations gathered from the Location Services of users' smartphones. Location data is gathered from more than 70 apps, and repackaged into a single dataset describing the locations of people. Timestamp and location accuracy varies wildly from user to user, due to the variety of handsets, infrastructure and behavior exhibited by the many thousands of users.  
 * Administrative boundary file for summarizing results. 
-
-
 
 **Process**
 
