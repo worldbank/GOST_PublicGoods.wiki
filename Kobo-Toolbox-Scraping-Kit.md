@@ -30,10 +30,28 @@ Once this has been set up, the next few blocks take the user through establishin
   'description': 'Clone of HRRP-Quantified Supervisory Checklist Final',
   'url': 'https://kc.kobotoolbox.org/api/v1/data/132599'}
 ```
-each project will have a specific url, which we can use to download the data itself. This is executed via the 'pull' function. Users may want to download data for each project to different locations. As such, adjusting the 'i', or index parameter on a, will be necessary. This is done in this block:
+Each project will have a specific url, which we can use to download the data itself. This is executed via the 'pull' function. Users may want to download data for each project to different locations. As such, adjusting the 'i', or index parameter on a, will be necessary. This is done in this block:
 
 ```
 i = 0
 downloaded_data = pull(a[i]['url'])
 downloaded_data_df = pd.DataFrame(downloaded_data)
 ```
+Note that users are asked to reconfirm their choice of i if they wish to download any associated media in the final block: 
+```
+# select which project to download from list a
+i = 0
+
+dataset = a[i]
+data = pull(dataset['url'])
+dataframe = pd.DataFrame(data)
+...
+```
+The default file format is .jpeg. Edit that here if different:
+```
+for ID, imgUrl in links.items():
+    imgData = requests.get(imgUrl, headers=headers)
+    fileName = os.path.join(outputFolder,'%s_%s.jpeg' % (dataset['id'], ID))
+```
+
+_last updated by Charles Fox on 30th July, 2019_
