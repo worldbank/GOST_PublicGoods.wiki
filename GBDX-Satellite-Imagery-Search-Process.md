@@ -15,4 +15,15 @@ The following diagram summarises the workflow:
 ![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/GBDX%20-%20Satelite%20Imagery%20Search/GBDX%20Satellite%20Imagery%20Search.png)
 
 In short, there are two bodies of variables which need to be customized by a new user: 
-* 1.) Categorical Screening Parameters - 
+* Categorical Screening Parameters - these parameters are the 
+
+```
+# Define categorical search parameters
+cutoff_cloud_cover = 2   # images with CC over this threshold discarded
+cutoff_overlap = 0     # images with AOI overlap below this threshold discarded. [N.b.: keep small if AOI large.]
+cutoff_date_upper = '1-Jan-19'  # images newer than this date discarded
+cutoff_date_lower = '1-Jan-07'  # images older than this date discarded\
+cutoff_nadir = 30 # Images at nadir angles greater than threshold discarded
+cutoff_pan_res = 1 # Images below this resolution discarded
+accepted_bands = ['PAN_MS1','PAN_MS1_MS2'] #  Images with any other band entry discarded
+```
