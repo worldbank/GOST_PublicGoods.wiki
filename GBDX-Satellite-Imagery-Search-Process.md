@@ -57,4 +57,19 @@ After Steps 1 and 2 are complete, there will exist a new file 'Scene_List.csv' (
 
 There are two optional processes that can be run with this input: 
 
-* Build composite shape from useful area WKT - This block allows for the generation of a mosaic of imagery over a large AOI. 
+* Build composite shape from useful area WKT - This block allows for the generation of a mosaic of imagery over a large AOI. It does not need to be run in order to download imagery, it can be skipped. Running this block will generate a new field in the output pandas dataframe called 'used_scene_region_WKT'. This is the WKT description of the area of the image used when trying to build the best composite of an AOI. Sometimes, this will be zero / null - implying that other images do a better job of covering the AOI than this one. Using this new field and the images Catalog ID, the CatalogImage GBDX function (https://gbdxtools.readthedocs.io/en/latest/api_reference.html?highlight=catalogimage#catalogimage) can be called to return the raw data of the image, which can then be saved down as a .tif. 
+
+* Imagery Ordering and Chip Download - the next two blocks help with ensuring that a given image is on IDAHO (ordering) and then downloading that image as a .tif. The curFolder variable will need to be adjusted to the location where the user wishes to save the .tif representations of the image. Bear in mind that if the image is not on IDAHO (IDAHO = 0 in the output pandas dataframe), it may take 24 hours for the image to be uploaded to IDAHO on the GBDX side before it can be accessed. 
+
+We draw heavily on Ben Stewart's work here for the actual downloading of the image - this is contained in the GOST_GBDx_Tools library. Contact Ben to get access to this. 
+
+N.B. if you are trying to download just the bit of the image that is used in the mosaic, then change WKT in this line to used_scene_region_WKT so that
+```
+        cWKT = output.AOI_WKT.iloc[i]
+```
+becomes:
+```
+        cWKT = output.used_scene_region_WKT .iloc[i]
+```
+
+_last updated by Charles Fox on July 30th 2019_
