@@ -19,3 +19,14 @@ Project Artemis aims to devise a famine early warning system for Africa. This ef
 
 **Process**
 
+The workflow is divided into two sections:-
+* Step 1 - Migration Detection - this is the data science bit, where the SafeGraph records are processed to try to identify instances of individuals migrating.
+* Step 2 - Layer Generation - this much simpler script takes the output of Step 1, and summarizes it using an administrative boundary layer. 
+
+We work through SafeGraph record summaries to try to define a 'home range' for each user. Large movements in this home range indicate migration. The in-line commentary on Step 1 is very thorough, so to avoid duplication, I will sketch the broad-brush strategy of the script. In order, it: 
+* takes as input a folder containing raw SafeGraph user files (one file per unique user)
+* drops all observations where the location accuracy is too low to be reliable
+* generates a daily summary of their movements, with an approximate centroid
+* tries to break their movements history into 'homerange' blocks, based on consecutive daily movements remaining in approximately the same geographic area
+** the controls 
+
