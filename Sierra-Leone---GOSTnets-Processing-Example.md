@@ -34,4 +34,38 @@ data['time_adj'] = orig_time * (1/ ((thresh - depth) / thresh))  # linearly incr
 
 * **Step 5.b - Generating walking graphs** - in this step, we take the current version of the graph and add a new edge property - 'walk_time' - which generates the traverse time for the edges assuming a constant walk speed of 4.5km/h. 
 
-* **Running the Graphtool Docker** 
+* **Running the Graphtool Docker** - This process occurs entirely outside a jupyter notebook environment, and requires a fairly high powered machine with Docker installed, as well as c. 30GB of RAM assigned to that docker for general use (additionally, the more cores made available to docker, the faster it will run). This is the point at which the key file, the OD matrix .csv, is generated. This is essential for Step 6, Generate Results. 
+
+Users should follow the Docker Instructions.txt, reproduced here: 
+
+BEFORE setting up graphtool, place all required files in a folder named 'graphtool' in your workspace. The necessary files include: 
+- GRAPH - final graph object(s). There may be more than 1 (e.g. flooded graph, walk graph, etc.). If so, this process will need to be re-run
+- ORIGINS: Here, the origins_100m_snapped.csv file (centroid of WorldPop Grid cells, snapped to the relevant graph per Step 5.)
+- DESTINATIONS: all destination .csvs, snapped, per Step 5.
+- the OD.py file
+
+Users should carefully read through OD.py to make sure all folder paths and file names refer to their own workspace / filenames. 
+
+Thereafter, in Powershell with an active / running Docker environment, user should enter the following commands: 
+
+1.) docker pull tiagopeixoto/graph-tool
+
+2.) Replace the path "C:/Users..." below with a path to the graphtool folder location you set up above:
+
+docker run --name GT -p 8888:8888 -p 6006:6006 -it -v C:\Users\charl\Documents\GOST\SierraLeone\graphtool:/home/user/home -w /home/user tiagopeixoto/graph-tool bash
+
+This will bash you into a terminal inside a virtual machine (the docker container). 
+
+If this command has an error, it is probably because the image is already running, in that case you can kill the service and start it again - this is useful if you want to map a different folder.
+  	docker kill GT - kills process
+        docker rm GT- releases the name 
+
+3.) install the necessary libraries to run OD.py with:
+python -m ensurepip
+python -m pip install networkx shapely
+
+4.) navigate to the correct folder using cd, run OD.py.
+
+This will generate the OD matrix .csv fairly quickly, which can then be picked up again and worked with in Step 6: Generate results. 
+
+_last updated by Charles Fox, July 31st, 2019_
