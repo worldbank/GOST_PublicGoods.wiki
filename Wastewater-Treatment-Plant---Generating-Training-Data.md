@@ -101,5 +101,42 @@ pref_weights = {
     'resolution': 0.4
     }
 ```
+For more information on why setting these carefully is important, check the main GBDX search guide. 
+
+The final interesting thing to note about this script is that it is set up to perform the GBDX search and rank operation on multiple AOIs in loop format. For that, we define a function Main that calls the sub-functions SearchUnordered, CategoricalScreen, ImageRank and OutputBuilder for each AOI. Keen-eyed readers will note that the parameters defined above for categorical screening and image ranking find their way into the script via the CategoricalScreen and ImageRank functions. 
+
+```
+def Main(AOI, i, keep, pointz): 
+    
+    print(AOI.centroid)
+    
+    # Run search on Area of Interest (AOI). Passes in AOI in Well Known Text format (wkt)
+    records = SearchUnordered(AOI.wkt, 'DigitalGlobeAcquisition', count = 10, cloud_cover = 25)
+
+    # Create list object of all catalog IDs returned in search
+    ids = [r['properties']['attributes']['catalogID'] for r in records]
+    
+    # Generate matching scene .csv
+    out = ImageList(ids)
+    
+    # Apply categorical screen
+    out1stcut = CategoricalScreen(out)
+    
+    # Continuously Rank remaining images
+    out2ndcut = ImageRank(out1stcut, optimal, pref_weights)
+    
+    # Add Point ID column
+    out2ndcut['Point'] = pointz[i-1]
+    out2ndcut['AOI_ID'] = i
+    out2ndcut['AOI_WKT'] = AOI_list[i-1]
+    
+    # Clean Output
+    finals = OutputBuilder(out2ndcut, keep) 
+    
+    # Append results to scene_list
+    scene_list.append(finals)
+```
+
+Step 1 concludes by ordering to IDAHO any missing (not yet uploaded) images, and then downloading the image chips accordingly. 
 
 _last updated by Charles Fox on 31st July 2019_
