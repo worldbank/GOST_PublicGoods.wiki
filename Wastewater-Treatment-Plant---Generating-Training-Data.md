@@ -156,5 +156,14 @@ Note that the script will not download any images twice (i.e. once a file with t
 
 **Step 2 - TIF to JPEG**
 
+This script could equally be split into two steps. Both are essential for the machine learning process. 
+
+Firstly, the script takes the .tifs downloaded in Step 1, projects them to a CRS measured in meters, and then generates .jpeg files of them. Several sub-processes are also accomplished here, including byte scaling to unsigned int-8, and normalization to the 97% percentile of values. 
+
+It is then assumed that the user goes and tags up their newly created .jpeg images using a piece of software like LabelImg. 
+
+[LabelImg Github](https://github.com/tzutalin/labelImg)
+
+[LabelImg Download Link](https://www.dropbox.com/speedbump/tq7zfrcwl44vxan/?content_link=https%3A%2F%2Fuc5f5e77906488e800b195a8e368.dl.dropboxusercontent.com%2Fcd%2F0%2Fget%2FAlw8-mtc_DFVE4-P0sLvJkAXy69xBMRuMyWzwFm-SGe7nakfYrPXXzAow8nBDDokEvXd4LyDCZ9vTH-kbQHPzgDvSUKbFaWBJ9gr-tOEdAB04w%2Ffile%3Fdl%3D1%23&hmac=ADxpH-xVbrOqi78ZaRPfPyyhvld7RkL54nRyD6CPuJGzgA)
 
 _last updated by Charles Fox on 31st July 2019_
