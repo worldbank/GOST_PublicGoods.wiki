@@ -168,6 +168,8 @@ It is then assumed that the user goes and tags up their newly created .jpeg imag
 
 By following the steps for the TensorFlow guide, users will be able to tag up all of their .jpeg'd images. At that point, the second set of tools in Step 2 can be run, which improve the training data set by a factor of 6 by rotating images through 90, 180 and 270 degrees, and by flipping them on their axes. Don't worry - the tools also handle the corresponding .xml creation and manipulation automatically. 
 
+Finally, the script concludes with a useful util block which randomly assigns jpeg and xml pairs to the test / train folders that the user specifies. This can of course be run separately to all of the other processes, but it is a useful randomization /copying tool.
+
 Once you have turbocharged your training dataset with these tools, you are ready to continue on with the TensorFlow guide [here](https://github.com/EdjeElectronics/TensorFlow-Object-Detection-API-Tutorial-Train-Multiple-Objects-Windows-10)
 
 _last updated by Charles Fox on 31st July 2019_
