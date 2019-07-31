@@ -18,5 +18,16 @@ In order to replicate this analysis, users will need:
 
 **Process**
 
-The in-line commentary for the Sierra Leone implementation is very extensive; therefore, we sketch out the broad analytical process below, and leave it to the user to read through the scripts and their commentary. 
+The in-line commentary for the Sierra Leone implementation is very extensive; therefore, we sketch out the broad analytical process below:
 
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/SierraLeone%20-%20GOSTnets/workflow.JPG)
+
+Several behaviors in these scripts deserve discussion: 
+
+* **Step 3.a - Adjusting travel times for IRI**
+
+* **Step 4.a - Adjusting travel times for flooding**
+
+* **Step 5.b - Generating walking graphs**
+
+* **Running the Graphtool Docker**
