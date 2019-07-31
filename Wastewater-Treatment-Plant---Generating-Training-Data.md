@@ -139,4 +139,18 @@ def Main(AOI, i, keep, pointz):
 
 Step 1 concludes by ordering to IDAHO any missing (not yet uploaded) images, and then downloading the image chips accordingly. 
 
+Note that the script will not download any images twice (i.e. once a file with that filename exists in the destination folder, it will skip that image if re-run): 
+
+```
+        if curFile in files:
+            print('file already exists, skipping download: %s' % curFile)
+            pass
+        else:
+            print('downloading: %s' % curFile)
+            try:
+                curTasks.downloadImage(catID, a, boundingBox=cWKT.bounds, imgChipSize = 100000)
+            except:
+                print('cannot download image: %s' % curFile)
+                pass
+```
 _last updated by Charles Fox on 31st July 2019_
