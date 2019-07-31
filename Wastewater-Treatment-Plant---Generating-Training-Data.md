@@ -166,4 +166,8 @@ It is then assumed that the user goes and tags up their newly created .jpeg imag
 
 [LabelImg Download Link](https://www.dropbox.com/speedbump/tq7zfrcwl44vxan/?content_link=https%3A%2F%2Fuc5f5e77906488e800b195a8e368.dl.dropboxusercontent.com%2Fcd%2F0%2Fget%2FAlw8-mtc_DFVE4-P0sLvJkAXy69xBMRuMyWzwFm-SGe7nakfYrPXXzAow8nBDDokEvXd4LyDCZ9vTH-kbQHPzgDvSUKbFaWBJ9gr-tOEdAB04w%2Ffile%3Fdl%3D1%23&hmac=ADxpH-xVbrOqi78ZaRPfPyyhvld7RkL54nRyD6CPuJGzgA)
 
+By following the steps for the TensorFlow guide, users will be able to tag up all of their .jpeg'd images. At that point, the second set of tools in Step 2 can be run, which improve the training data set by a factor of 6 by rotating images through 90, 180 and 270 degrees, and by flipping them on their axes. Don't worry - the tools also handle the corresponding .xml creation and manipulation automatically. 
+
+Once you have turbocharged your training dataset with these tools, you are ready to continue on with the TensorFlow guide [here](https://github.com/EdjeElectronics/TensorFlow-Object-Detection-API-Tutorial-Train-Multiple-Objects-Windows-10)
+
 _last updated by Charles Fox on 31st July 2019_
