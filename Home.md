@@ -1,6 +1,6 @@
 Welcome to the GOST_PublicGoods wiki!
 
-This Wiki will be updated to include pages for each of the sub-folders in the 'implementations' folder. 
+Here, you can find the code and resources necessary to run your own versions of the below analysis.
 
 **Analysis Walkthroughs**
 
@@ -16,3 +16,8 @@ This Wiki will be updated to include pages for each of the sub-folders in the 'i
 * [South Africa GPS Munging](https://github.com/worldbank/GOST_PublicGoods/wiki/South-Africa-GPS-Munging)
 * [Vietnam Road Lab Pro Processing](https://github.com/worldbank/GOST_PublicGoods/wiki/Vietnam---RoadLabPro-Processing)
 * [Waste Water Treatment Plant ML - Training Data Generation](https://github.com/worldbank/GOST_PublicGoods/wiki/Wastewater-Treatment-Plant---Generating-Training-Data)
+
+There are also some general articles on processing strategies and methodologies: 
+* [GOSTnets Processing Steps](https://github.com/worldbank/GOST_PublicGoods/wiki/GOSTnets-Processing-Steps)
+* [GOSTnets Optimization](https://github.com/worldbank/GOST_PublicGoods/wiki/GOSTnets-Optimization)
+* [Market Access Tool (with OSRM)](https://github.com/worldbank/GOST_PublicGoods/wiki/Market-Access-Tool)
