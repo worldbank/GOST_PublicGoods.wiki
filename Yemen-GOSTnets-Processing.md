@@ -43,6 +43,46 @@ The central pillar to the analysis is the generation of the OD matrix using grap
 
 ![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Yemen%20-%20GOSTnets/Graph%20Preparation.png)
 
-* Origin Preparation - the WorldPop files we were working with also needed to be prepared for use in graphtool. Again, additional steps need to be run if the intent is to analyse more than one time period, as the grids need to be aligned.
+* Origin Preparation - the WorldPop files also need to be prepared for use in graphtool. Again, additional steps need to be run if the intent is to analyse more than one time period, as the grids need to be aligned.
 
 ![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Yemen%20-%20GOSTnets/Origins%20Preparation.PNG)
+
+**Running the Graphtool Docker**
+
+This process occurs entirely outside a jupyter notebook environment, and requires a fairly high powered machine with Docker installed, as well as c. 30GB of RAM assigned to that docker for general use (additionally, the more cores made available to docker, the faster it will run). This is the point at which the key file, the OD matrix .csv, is generated. This is essential for Step 4, Generate Results.
+
+Users should follow the Docker Instructions.txt, reproduced here:
+
+BEFORE setting up graphtool, place all required files in a folder named 'graphtool' in your workspace. The necessary files include:
+
+GRAPH - final graph object(s). There may be more than 1 (e.g. conflict adj graph, walk graph, etc.). If so, this process will need to be re-run.
+ORIGINS: The origins file (centroid of WorldPop Grid cells, snapped to the relevant graph per Step 3.)
+DESTINATIONS: all destination .csvs, snapped, per Step 3.
+the OD.py file
+Users should carefully read through OD.py to make sure all folder paths and file names refer to their own workspace / filenames.
+
+Thereafter, in Powershell with an active / running Docker environment, user should enter the following commands:
+
+1.) docker pull tiagopeixoto/graph-tool
+
+2.) Replace the path "C:/Users..." below with a path to the graphtool folder location you set up above:
+
+docker run --name GT -p 8888:8888 -p 6006:6006 -it -v C:\Users\charl\Documents\GOST\SierraLeone\graphtool:/home/user/home -w /home/user tiagopeixoto/graph-tool bash
+
+This will bash you into a terminal inside a virtual machine (the docker container).
+
+If this command has an error, it is probably because the image is already running, in that case you can kill the service and start it again - this is useful if you want to map a different folder. docker kill GT - kills process docker rm GT- releases the name
+
+3.) install the necessary libraries to run OD.py with: python -m ensurepip python -m pip install networkx shapely
+
+4.) navigate to the correct folder using cd, run OD.py.
+
+This will generate the OD matrix .csv fairly quickly, which can then be picked up again and worked with in Step 4: Generate results. Separate OD-matrices will need to be run when changing settings relating to: 
+
+* conflict
+
+* mode of travel
+
+**Generate Results**
+
+Two versions of this file have been provided. It is recommended that users familiarize themselves with the non-automated version first, which has a full markup, before attempting to run the automated version. 
