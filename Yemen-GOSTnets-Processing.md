@@ -17,6 +17,22 @@ This article refers to the scripts posted [here](https://github.com/worldbank/GO
 
 **Objective**
 
-The objective of this analysis was to build a model of the Yemen healthcare system, so that we can estimate national and district level access to healthcare. This would then inform outreach operations by the WHO and UNICEF in-country, who have begun to make use of this analysis.
+The objective of this analysis was to build a model of the Yemen healthcare system, so that we can estimate national and district level access to healthcare. This is now informing outreach operations by the WHO and UNICEF in-country, who have begun to make use of this analysis.
 
 **Methodology**
+
+This analysis is possibly the most sophisticated implementation of the GOSTnets python library to date. There are a lot of complications applied to the base analysis to reveal additional insight: 
+
+* Conflict - Yemen is, notoriously, the worst humanitarian situation in the World at present. Any accessibility analysis must reflect the impact conflict is having on access to healthcare. 
+* Time - One ask was to compare accessibility for 2016 vs 2018. In order to do this, we needed input file version for both time periods - especially for the population, where internal displacement has resulted in large changes, and for facilities, were targeted strikes have taken some facilities offline, whilst others have been rebuilt. 
+* Walking - As access to motor vehicles is also limited, a walking model had to be generated.
+
+The labeling of the scripts reflects this - there are several extraneous steps that need to be completed outside the main process: 
+
+* Prep A - This script was used to generate areas of homogeneous control. The output from this script is used as an input to Step 4, where we prevent movement across borders by modelling each area of homogeneous control independently (as if the rest of the country beyond that region's warfronts didn't exist - which, from a patient standpoint, may well be true). This script can be run at any time before Step 4 - Generate Results.
+
+* Prep B - Road Closure Merge - This script merges the UN Logistics Cluster's road closure information on to our detailed GOSTnets base. This script is run after Step 3, but before the graphtool step. 
+
+* Prep C - This script is used to resample WorldPop from 100m resolution to 1km resolution, to reduce the number of origin points to a manageable number. This can be run at any time prior to Step 3, where origins are snapped to a final network. 
+
+* Prep D - This script only needs to be run if the user is interested in comparing two different time periods using WorldPop rasters with a non-overlapping grid. _N.B. the grids themselves should still have the same spatial resolution; this script only corrects for the offset_.
