@@ -89,6 +89,11 @@ Two versions of this file have been provided. It is recommended that users famil
 
 **Extensions**
 
-Various additional analyses have been performed on top of the base process described above (e.g. intersecting vulnerability matrix information with accessibility results; calculating per-facility population catchments at various time thresholds). Some of these processes have now been migrated to the GOST jupyter notebook server - see the server for latest notebooks in this regard. 
+Various additional analyses have been performed on top of the base process described above (e.g. intersecting vulnerability matrix information with accessibility results; calculating per-facility population catchments at various time thresholds). We include two such scripts in this repository: 
+
+* Extension A - Deprivation Graphs: devised for Laura Lloyd-Braff of the WHO, this workbook identifies the top 30 districts, by head of isolated population, for a given medical service. This essentially generates a 'hit list' of districts for investment to reduce deprivation, against various different types of human suffering. 
+
+* Extension B - Extension B - Catchment by Clinic - This analysis is very similar to Step 4 - Generate Results. The main difference is that we never use a min function on the OD matrix - we carry through the full OD-matrix, from each origin point to each valid destination, to the end. This allows us to calculate the 'catchment' of each destination point in terms of the origin points' populations. We work out the catchment at various different thresholds (30 mins, 1 hour, 2 hours, and 4 hours) and also the 'unique catchment' - the head of population which can only reach this facility in time, for each facility. 
+_N.B. Some methodological simplification occurred to make this possible in the allotted timeframe. All journeys are assumed to occur via the network, with no off-network direct trips allows. Walking to and from the network still allowable)._
 
 _last updated by Charles Fox on 6th August 2019_
