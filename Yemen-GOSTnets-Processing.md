@@ -36,3 +36,13 @@ The labeling of the scripts reflects this - there are several extraneous steps t
 * Prep C - This script is used to resample WorldPop from 100m resolution to 1km resolution, to reduce the number of origin points to a manageable number. This can be run at any time prior to Step 3, where origins are snapped to a final network. 
 
 * Prep D - This script only needs to be run if the user is interested in comparing two different time periods using WorldPop rasters with a non-overlapping grid. _N.B. the grids themselves should still have the same spatial resolution; this script only corrects for the offset_.
+
+The central pillar to the analysis is the generation of the OD matrix using graphtool, a docker container for quickly running large network analyses. The scripts provided are organized around two main strands of preparation for the graphtool process: 
+
+* Network Preparation - the diagram below illustrates the running order of the scripts to generate the road network correctly for use in graphtool. There are several extraneous / optional steps for building in components like walking, conflict, etc. 
+
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Yemen%20-%20GOSTnets/Graph%20Preparation.png)
+
+* Origin Preparation - the WorldPop files we were working with also needed to be prepared for use in graphtool. Again, additional steps need to be run if the intent is to analyse more than one time period, as the grids need to be aligned.
+
+![](https://github.com/worldbank/GOST_PublicGoods/blob/master/Implementations/Yemen%20-%20GOSTnets/Origins%20Preparation.PNG)
