@@ -86,3 +86,9 @@ This will generate the OD matrix .csv fairly quickly, which can then be picked u
 **Generate Results**
 
 Two versions of this file have been provided. It is recommended that users familiarize themselves with the non-automated version first, which has a full markup, before attempting to run the automated version. 
+
+**Extensions**
+
+Various additional analyses have been performed on top of the base process described above (e.g. intersecting vulnerability matrix information with accessibility results; calculating per-facility population catchments at various time thresholds). Some of these processes have now been migrated to the GOST jupyter notebook server - see the server for latest notebooks in this regard. 
+
+_last updated by Charles Fox on 6th August 2019_
