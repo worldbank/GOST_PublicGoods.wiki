@@ -17,4 +17,6 @@ This article refers to the scripts posted [here](https://github.com/worldbank/GO
 
 **Objective**
 
+The objective of this analysis was to build a model of the Yemen healthcare system, so that we can estimate national and district level access to healthcare. This would then inform outreach operations by the WHO and UNICEF in-country, who have begun to make use of this analysis.
+
 **Methodology**
