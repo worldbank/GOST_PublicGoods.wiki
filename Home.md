@@ -16,6 +16,7 @@ Here, you can find the code and resources necessary to run your own versions of 
 * [South Africa GPS Munging](https://github.com/worldbank/GOST_PublicGoods/wiki/South-Africa-GPS-Munging)
 * [Vietnam Road Lab Pro Processing](https://github.com/worldbank/GOST_PublicGoods/wiki/Vietnam---RoadLabPro-Processing)
 * [Waste Water Treatment Plant ML - Training Data Generation](https://github.com/worldbank/GOST_PublicGoods/wiki/Wastewater-Treatment-Plant---Generating-Training-Data)
+* [Yemen GOSTnets Processing](https://github.com/worldbank/GOST_PublicGoods/wiki/Yemen-GOSTnets-Processing)
 
 There are also some general articles on processing strategies and methodologies: 
 * [GOSTnets Processing Steps](https://github.com/worldbank/GOST_PublicGoods/wiki/GOSTnets-Processing-Steps)
