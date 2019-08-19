@@ -23,19 +23,19 @@ The analysis proposes to use three distinct methodologies from the Location-Allo
 The P-median problem finds the location of (a pre-specified number of) P facilities to minimize the average travel distance (or time) among all demand points and facilities. The P-median problem can take into account the level of demand at each point (e.g. number of people, or the number of visits).
 
 [P-Median Problem formulation](https://user-images.githubusercontent.com/2665840/63295158-fce28800-c299-11e9-9048-3a7a11a282ba.PNG)
-__source: Daskin, M. (2011). Network and discrete location problems: Models, algorithms and applications. New York: John Wiley and Sons
+*source: Daskin, M. (2011). Network and discrete location problems: Models, algorithms and applications. New York: John Wiley and Sons*
 
 ### Partial Set-Covering Problem
 The partial set covering problem can be used to determine the minimum number of facilities and their locations in order to cover a given fraction of the population within a pre-specified maximum distance (or time) coverage.
 
 [Partial Set-Covering Problem Formulation](https://user-images.githubusercontent.com/2665840/63295227-1f74a100-c29a-11e9-8f96-0fa07f2ae759.PNG)
-_source: Daskin, M. S., & Owen, S. H. (1999). Two New Location Covering Problems: The Partial P‐Center Problem and the Partial Set Covering Problem. Geographical Analysis, 31(3), 217-235.
+*source: Daskin, M. S., & Owen, S. H. (1999). Two New Location Covering Problems: The Partial P‐Center Problem and the Partial Set Covering Problem. Geographical Analysis, 31(3), 217-235.*
 
 ### The Maximal Covering Location Problem (MCLP)
 The Maximal Covering Location Problem determines the location of P facilities in order to maximize the demand covered within a pre-specified maximum distance coverage.
 
 [The Maximal Covering Location Problem (MCLP) formulation](https://user-images.githubusercontent.com/2665840/63295233-23082800-c29a-11e9-8aeb-cd2a1060a157.PNG)
-_source: Church, R., & Velle, C. (1974). The Maximal Covering Location Problem. Papers in Regional Science, 32(1), 101-18.
+*source: Church, R., & Velle, C. (1974). The Maximal Covering Location Problem. Papers in Regional Science, 32(1), 101-18.*
 
 ## Process
 Like most other OR problems. GOSTnets Optimization involves a data prep phase, then the formulation, and finally the solver.
