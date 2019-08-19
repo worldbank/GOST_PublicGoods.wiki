@@ -55,5 +55,5 @@ These are written in Python and Julia
 ### Solvers
 CPLEX, COIN, and gurobi
 
-#### post-processing and visualization
+#### Post-Processing and Visualization
 
