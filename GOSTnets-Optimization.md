@@ -22,6 +22,8 @@ The analysis proposes to use three distinct methodologies from the Location-Allo
 ### P-Median Problem
 The P-median problem finds the location of (a pre-specified number of) P facilities to minimize the average travel distance (or time) among all demand points and facilities. The P-median problem can take into account the level of demand at each point (e.g. number of people, or the number of visits).
 
+[P-Median Problem formulation](https://user-images.githubusercontent.com/2665840/63295158-fce28800-c299-11e9-9048-3a7a11a282ba.PNG)
+
 ### Partial Set-Covering Problem
 The partial set covering problem can be used to determine the minimum number of facilities and their locations in order to cover a given fraction of the population within a pre-specified maximum distance (or time) coverage.
 
