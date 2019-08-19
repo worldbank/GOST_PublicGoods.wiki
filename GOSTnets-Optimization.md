@@ -1,6 +1,6 @@
 ## Background and Literature
 The use of Geographic Information Systems (GIS) tools to optimize health facility locations has recently received much attention in the literature (Mestre, Oliveira, & Barbosa-Povoa, 2015; Elorza, Moscoso, Blanco, & Gentili, 2018; Ahmadi-Javid, Seyedi, & Syam, 2017). In general, geographic optimization of services fall under two types of problems – continuous or discrete. Under the continuous problem, facilities can be located anywhere in the geographic space, while under the discrete problem, they are located at within a set of candidate locations. GOSTnets Optimization only solves discrete problems. 
-The modeling and analysis of an operations research problem in general, evolves through several stages (Bazarra, Jarvis, & Sherali, 2011). The first phase involves a detailed study of the system, data collection, and the identification of the specific problem that needs to be analyzed. The next step involves representing the problem though a mathematical model. It is important to make sure that the model satisfactorily represents the system being analyzed, while keeping the model mathematically tractable. The next step is to come up with a solution. The proper technique must be selected. After a solution is determined, it can be analyzed, and the problem can possibly be restructured. To apply it to the real world, the solution would be implemented. The solution of problems in this manner is intended as a means of generating alternative solutions to inform the decision-making process and not to replace the decision-maker. 
+The modeling and analysis of an operations research (OR) problem in general, evolves through several stages (Bazarra, Jarvis, & Sherali, 2011). The first phase involves a detailed study of the system, data collection, and the identification of the specific problem that needs to be analyzed. The next step involves representing the problem though a mathematical model. It is important to make sure that the model satisfactorily represents the system being analyzed, while keeping the model mathematically tractable. The next step is to come up with a solution. The proper technique must be selected. After a solution is determined, it can be analyzed, and the problem can possibly be restructured. To apply it to the real world, the solution would be implemented. The solution of problems in this manner is intended as a means of generating alternative solutions to inform the decision-making process and not to replace the decision-maker. 
 
 ### Network Location Problem Characteristics
 Network location problems and models may be classified in a number of ways. Below we highlight the most relevant characteristics of network location problems to this study:
@@ -38,11 +38,22 @@ The Maximal Covering Location Problem determines the location of P facilities in
 *source: Church, R., & Velle, C. (1974). The Maximal Covering Location Problem. Papers in Regional Science, 32(1), 101-18.*
 
 ## Process
-Like most other OR problems. GOSTnets Optimization involves a data prep phase, then the formulation, and finally the solver.
+Like most other OR problems. GOSTnets Optimization involves a data preparation phase. Necessary input data must be obtained, and then cleaned and transformed. 
 
-### Data Prep
+Then a type of analysis is chosen, each type of analysis has a well-defined model description. The modeler formulates problem and puts it into a form that can be passed along to a solver. 
+
+Several different compatible solvers exist that are compatible with the modelers, including CPLEX, COIN, and gurobi.
+
+After the optimal results are obtained, there are post-processing and visualization steps to do.
+
+### Data Preparation
 Python based
 
-### Formulation and Solver
-This is written in Python and Julia
+### Modeler
+These are written in Python and Julia
+
+### Solvers
+CPLEX, COIN, and gurobi
+
+#### post-processing and visualization
 
