@@ -60,13 +60,15 @@ Several different compatible solvers exist that are compatible with the modelers
 After the optimal results are obtained, there are post-processing and visualization steps to do.
 
 ### Data Preparation
-Data can be obtained by downloading data from OpenStreetMap or by importing existing data in shapefile format. Using the GOSTNets libraries the data is ultimately transformed into a graph format. An Origin Destination matrix is also create and is used as an input to the Models.
+Data can be obtained by downloading data from OpenStreetMap or by importing existing data in shapefile format. Using the GOSTNets libraries the data is ultimately transformed into a graph format. An Origin Destination (OD) matrix is also create d and is used as an input to the Models.
 
 ### Modeler
-These are written in Python and Julia and are the different options to choose for 'Step 6'. 
+These are written in Python and Julia and are the different options to choose for 'Step 6'. Essentially what is occurring here is that the modeling script is reading in the input parameters and compiling the essential components required to build the chosen OR mathematical model. These components include decision variables, objective function, constraints, and the data.
+
+Note: For the Python based models we are using the PuLP optimization library. We had trouble being able to run these models for large problem sizes, from what we think is the custom PuLP objects being able to handle the large OD matrices. We have more success with Julia, so we are starting to shift to using Julia for the modeling.
 
 ### Solvers
-The models in both Python and Julia can connect to external solvers including CPLEX, COIN, and gurobi.
+The models in both Python and Julia can connect to external solvers including Cbc COIN, CPLEX,and gurobi. Cbc COIN is an open source solver and is very easy to use, and is adequate to solve problems of a small size. CPLEX and gurobi are commercial solvers that are much more preformant. You must make sure you have the license install on your computer and have the necessary packages installed. These solvers are recommended for larger problem sizes.
 
 #### Post-Processing and Visualization
-
+The analyst must understand the results and verify that they make sense and determine if the problem successfully solved to optimality. Visualization is both a way to aid in the interpretation of the results as well as communicate the results to external stakeholders.
