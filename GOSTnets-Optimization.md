@@ -16,7 +16,7 @@ In general, geographic optimization of services fall under two types of problems
 The modeling and analysis of an operations research (OR) problem in general, evolves through several stages (Bazarra, Jarvis, & Sherali, 2011). The first phase involves a detailed study of the system, data collection, and the identification of the specific problem that needs to be analyzed. The next step involves representing the problem though a mathematical model. It is important to make sure that the model satisfactorily represents the system being analyzed, while keeping the model mathematically tractable. The next step is to come up with a solution. The proper technique must be selected. After a solution is determined, it can be analyzed, and the problem can possibly be restructured. To apply it to the real world, the solution would be implemented. The solution of problems in this manner is intended as a means of generating alternative solutions to inform the decision-making process and not to replace the decision-maker. 
 
 ### Network Location Problem Characteristics
-Network location problems and models may be classified in a number of ways. Below we highlight the most relevant characteristics of network location problems to this study:
+Network location problems and models may be classified in a number of ways. Below we highlighting several characteristics of location analysis we are accounting for with GOSTnets Optimization:
 #### Number of Facilities to Locate: 
 In some problems such as the P-median, P-center, and maximum covering problems; the number of facilities to locate are specified. In other cases, such as the set covering problem, the number of facilities is not specified and is part of the model output.
 #### Static Versus Dynamic Location Problems: 
