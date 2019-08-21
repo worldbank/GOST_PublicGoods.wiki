@@ -51,13 +51,7 @@ The Maximal Covering Location Problem determines the location of P facilities in
 *source: Church, R., & Velle, C. (1974). The Maximal Covering Location Problem. Papers in Regional Science, 32(1), 101-18.*
 
 ## Process
-Like most other OR problems. GOSTnets Optimization involves a data preparation phase. Necessary input data must be obtained, cleaned, and transformed. 
-
-Then a type of analysis is chosen, each type of analysis has a well-defined model description. The modeler formulates problem and puts it into a form that can be passed along to a solver. 
-
-Several different compatible solvers exist that are compatible with the modelers, including CPLEX, COIN, and gurobi.
-
-After the optimal results are obtained, there are post-processing and visualization steps to do.
+Like most other OR problems. GOSTnets Optimization involves a data preparation phase. Necessary input data must be obtained, cleaned, and transformed. Then a type of analysis is chosen, each type of analysis has a well-defined model description. The modeler formulates problem and puts it into a form that can be passed along to a solver. Several different compatible solvers exist that are compatible with the modelers, including CPLEX, COIN, and gurobi. After the optimal results are obtained, there are post-processing and visualization steps to do.
 
 ### Data Preparation
 Data can be obtained by downloading data from OpenStreetMap or by importing existing data in shapefile format. Using the GOSTNets libraries the data is ultimately transformed into a graph format. An Origin Destination (OD) matrix is also create d and is used as an input to the Models.
