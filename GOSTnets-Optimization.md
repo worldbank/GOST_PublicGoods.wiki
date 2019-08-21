@@ -1,5 +1,18 @@
+## Purpose
+GOSTnets Optimization is an open source software package used for location analysis, specifically to determine the best locations to place facilities on a network. GOSTnets Optimization also includes scripts for visualizing allocations of demand. This type of analysis is can be applied to many different types of scenarios, including finding the best placements for:
+
+- health facilities
+- educational facilities
+- police and fire stations
+
+We aim to continue building GOSTnets Optimization, and for it to be able to account for additional types of scenarios, including:
+
+- finding the best ways to expand a power grid network
+- finding the best placement of facilities while taking into account service types provided
+- including employment centers as additional demand factors in addition to just population
+
 ## Background and Literature
-The use of Geographic Information Systems (GIS) tools to optimize health facility locations has recently received much attention in the literature (Mestre, Oliveira, & Barbosa-Povoa, 2015; Elorza, Moscoso, Blanco, & Gentili, 2018; Ahmadi-Javid, Seyedi, & Syam, 2017). In general, geographic optimization of services fall under two types of problems – continuous or discrete. Under the continuous problem, facilities can be located anywhere in the geographic space, while under the discrete problem, they are located at within a set of candidate locations. GOSTnets Optimization only solves discrete problems. 
+In general, geographic optimization of services fall under two types of problems – continuous or discrete. Under the continuous problem, facilities can be located anywhere in the geographic space, while under the discrete problem, they are located at within a set of candidate locations. GOSTnets Optimization only solves discrete problems. 
 The modeling and analysis of an operations research (OR) problem in general, evolves through several stages (Bazarra, Jarvis, & Sherali, 2011). The first phase involves a detailed study of the system, data collection, and the identification of the specific problem that needs to be analyzed. The next step involves representing the problem though a mathematical model. It is important to make sure that the model satisfactorily represents the system being analyzed, while keeping the model mathematically tractable. The next step is to come up with a solution. The proper technique must be selected. After a solution is determined, it can be analyzed, and the problem can possibly be restructured. To apply it to the real world, the solution would be implemented. The solution of problems in this manner is intended as a means of generating alternative solutions to inform the decision-making process and not to replace the decision-maker. 
 
 ### Network Location Problem Characteristics
@@ -38,7 +51,7 @@ The Maximal Covering Location Problem determines the location of P facilities in
 *source: Church, R., & Velle, C. (1974). The Maximal Covering Location Problem. Papers in Regional Science, 32(1), 101-18.*
 
 ## Process
-Like most other OR problems. GOSTnets Optimization involves a data preparation phase. Necessary input data must be obtained, and then cleaned and transformed. 
+Like most other OR problems. GOSTnets Optimization involves a data preparation phase. Necessary input data must be obtained, cleaned, and transformed. 
 
 Then a type of analysis is chosen, each type of analysis has a well-defined model description. The modeler formulates problem and puts it into a form that can be passed along to a solver. 
 
@@ -47,13 +60,13 @@ Several different compatible solvers exist that are compatible with the modelers
 After the optimal results are obtained, there are post-processing and visualization steps to do.
 
 ### Data Preparation
-Python based
+Data can be obtained by downloading data from OpenStreetMap or by importing existing data in shapefile format. Using the GOSTNets libraries the data is ultimately transformed into a graph format. An Origin Destination matrix is also create and is used as an input to the Models.
 
 ### Modeler
-These are written in Python and Julia
+These are written in Python and Julia and are the different options to choose for 'Step 6'. 
 
 ### Solvers
-CPLEX, COIN, and gurobi
+The models in both Python and Julia can connect to external solvers including CPLEX, COIN, and gurobi.
 
 #### Post-Processing and Visualization
 
