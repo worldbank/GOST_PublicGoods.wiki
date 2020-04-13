@@ -9,11 +9,12 @@
 
 ## Safeguards
 ### Pollution Baseline and Change assessment
-1. WB Environmental and Social Safeguards would like the ability to assess the extent to which localized manufacturing activity is contributing to the pollution of the air, water and land, before, during and after an investment.
+1. WB Environmental and Social Safeguards needs to measure localized pollution of the air, water and land, before, during and after an investment at a specific site. 
 
 ## Disaster Risk Management
 1. Sentinel-1 IfSAR Landslide risk assessment 
 ## Poverty
+1. Create summary statistics for GADM or customized areas of interest for large periods of time or area for 
 
 ## Urban
 
