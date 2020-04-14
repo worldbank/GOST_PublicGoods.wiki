@@ -1,3 +1,6 @@
+## Health
+1. COVID19 may be transmitted via Pm2.5 particles according to the most recent studies. PM 2.5 data is not available, but can be estimated by modeling inputs from several ground based and space based data sources. A process for deriving PM 2.5 from available data may be useful in answering this question and in resource prioritization.  
+
 ## Agriculture
 1. Crop masks derived from comparing 2+ seasonally consistent cloud-free Sentinel 2 a/b mosaics for a given area to narrow down areas under production by crop type. 
 2. Root crop yield baseline calibration and yield prediction using a combination of Sentinel 1 & 2 data to overcome challenges of frequently cloudy observations.
