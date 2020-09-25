@@ -1,8 +1,8 @@
-Problem statement: 
+#Problem statement
 
 Big data storage (>10 TB??), external collaborators, data management, multiple downloads of complete dataset 
 
-Requirements - need to define 
+# Requirements - need to define 
 
 Both data upload and download for external vendors 
 
@@ -20,7 +20,7 @@ What type of data use? (analytics? APIs? Web services? File download? visualizat
 
 Non world bank data (owned by Government, collected/processed by the Bank) 
 
-Concerns/considerations: 
+# Concerns/considerations
 
 Performance 
 
@@ -32,7 +32,7 @@ Where can the data be physically stored? (legal issues)
 
 EU regulations? 
 
-Cost 
+# Cost
 
 Storage costs 
 
@@ -48,7 +48,7 @@ End of project – what happens?
 
  
 
-Potential solutions (pros and cons): 
+# Potential solutions (pros and cons)
 
 Azure Data Lake 
 
@@ -59,3 +59,25 @@ OneDrive
 Sharepoint site 
 
 Actual costs 
+
+# Procedure
+
+Contact ITS 
+
+Fill out form 
+
+Choose option 
+
+OIS review 
+
+Request demo 
+
+Data management 
+
+# Typical use cases
+
+External collaboration 
+
+Analysis requirements 
+
+Visualization requirements 
