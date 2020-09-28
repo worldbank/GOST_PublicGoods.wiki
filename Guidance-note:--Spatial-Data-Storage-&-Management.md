@@ -76,8 +76,17 @@ Data management
 
 # Typical use cases
 
+Data storage
+
 External collaboration 
 
 Analysis requirements 
 
 Visualization requirements 
+
+
+**RAS projects **
+The multitude of RAS projects that the WB supports are particularly challenging use cases in the context of data storage and management. On one hand, RAS projects generate huge amounts of data for a country, that need a specific storage and management solution. The data is too big (>10TB) to benefit from the institutional cloud solutions (OneDrive, SharePoint) and, in most cases, it must be shared externally with companies that will perform different types of analysis on the data. On the other hand, the data is not WB property and thus, its management is not an institutional priority for the bank, even if, in most cases, the WB collects the data with a custom license for usage. The effects are that this valuable source of information is not discoverable in the WB and so it cannot be easily reused to inform other WB projects.
+This also comes with a significant security risk to each RAS activity, where the project team is the sole responsible for the data until the data delivery phase at the end of the project, and the only means available are external hard drives and pieces of data scattered around the different personal OneDrive accounts of each team member.
+
+One such example is the current RAS project on Flood Management in Romania (P170989), the biggest RAS project in the history of the WB, valued at XXX $ . This project is an exclusive data driven project, where the team manages several contracts for big spatial data collection estimated at over 150 TB in size, consisting of Lidar data, DTM, DSM and exposure data which will be used for flood risk analysis and modelling.
