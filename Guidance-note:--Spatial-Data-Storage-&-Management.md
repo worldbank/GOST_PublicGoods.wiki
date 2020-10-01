@@ -1,8 +1,15 @@
+# Introduction
+With information being key to decision-making, data is a vital resource for projects and Country Management Unit teams. Good data management ensures the best return on investments in data collection and analysis by reducing duplication, enhancing discovery and enabling reuse. CMUs face a number of challenges in managing their data including storage, access, organization and sharing. This guidance note discusses these challenges and provides template solutions for typical use cases.
+
 # Problem statement
+Data storage is often the first challenge encountered by CMUs. Institutionally, there are a number of platforms for storing data from local hard drives through OneDrive, Sharepoint files, to various dedicated cloud storage options like Amazon Web Services or Azure Data Lakes. Each of these options fits a different set of requirements. Selecting the most appropriate solution depends on a number of criteria - how much storage is needed and for how long? Who needs access to upload, view, edit or download the data? How will the data be used? Each of these questions affects not only the technical solution, but also costs incurred. Clearly identifying requirements for storage allows the most effective storage option to be selected. 
 
 Big data storage (>10 TB??), external collaborators, data management, multiple downloads of complete dataset 
 
 # Requirements - need to define 
+
+Volume of Data
+How much data needs to be stored is an important consideration.  
 
 Both data upload and download for external vendors 
 
