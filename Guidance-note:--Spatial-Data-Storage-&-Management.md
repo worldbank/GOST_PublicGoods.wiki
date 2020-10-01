@@ -8,8 +8,8 @@ Big data storage (>10 TB??), external collaborators, data management, multiple d
 
 # Requirements - need to define 
 
-Volume of Data
-How much data needs to be stored is an important consideration.  
+## Volume of Data
+How much data needs to be stored is an important consideration. While quotas for file storage can be expanded where necessary, some platforms are better suited for large volumes of data than others. Cloud platforms typically provide "elastic" storage - where storage expands or contracts dynamically so is potentially better for large data needs.
 
 Both data upload and download for external vendors 
 
