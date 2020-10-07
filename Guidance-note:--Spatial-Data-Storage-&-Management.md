@@ -67,11 +67,49 @@ Sharepoint site
 
 Actual costs 
 
-# Procedure
+# Procedure for 3rd party solution
 
-Contact ITS 
+**Contact ITS**
 
-Fill out form 
+Contact person: Pankaj Mendiratta
+
+**Fill out form**
+	#	Service Risk Profile Question	Response Options
+1.0 General information	1.1	Approved third party name	
+	1.2	WBG Project Sponsor	
+	1.3	Requested completion date	
+	1.4	Has this third party previously been assessed?	
+	1.5	Service description	
+	1.6	Business unit(s) using the services	
+	1.7	Select the relevant WBG Institution(s)	
+			
+			
+			
+			
+2.0 Information security inherent risk	2.1	Choose the highest classification of data accessed, processed, transmitted, or stored by the third party?	
+	2.2	Is the service / solution in the scope of Internal Controls over Financial Reporting?	
+	2.3	In the event of a security breach, what would be the financial impact considering both direct (e.g.  Incident response) and indirect costs (e.g. data recovery)?	
+	2.4	In the event of a security incident, what is the level of management involvement required and duration of impact to stakeholder confidence?	
+	2.5	Does the solution integrate with WBG business systems?	
+	2.6	Will WBG data be stored or processed in a third party developed application?	
+3.0 Business continuity inherent risk	3.1	"Does the solution affect any Time Critical Business Processes (refer to the link below)?
+WBG Time Critical Business Processes"	
+	3.1a	"If the answer to Question 3.1 was Yes 
+Document each of the relevant Time Critical Business Process IDs that apply (if applicable)"	
+	3.1b	"If the answer to Question 3.1 was Yes 
+ - Select the lowest Time Criticality"	
+	3.2	"If the answer to Question 3.1 was No
+ - Select how long the business can operate without this third-party service"	
+	3.3	"If the answer to Question 3.1 was No
+What is the financial impact to the business process due to an outage/disruption?"	
+	3.4	"If the answer to Question 3.1 was No
+In the event of a disaster related to this service, what is the level of management involvement required and duration of impact to stakeholder confidence?"	
+4.0 Additional considerations	4.1	Will the third party access, process, and/or store cardholder data?	
+	4.2	Will the third party provide cloud-related services? If so, select the cloud service model.	
+	4.3	Will the third party provide web hosting services?	
+			
+Inherent Risk Score			Low
+
 
 Choose option 
 
@@ -101,9 +139,11 @@ One such example is the current RAS project on Flood Management in Romania (P170
 The team needs a storage solution that would enable the external consultants to upload the collected data, from where other consultants can download the data to perform different spatial analysis and upload back the results and that will be a home for the data after the project is ended, to benefit other WB teams.
 
 **Transfer of large data files between team members**
+
 The challenge around transferring big amounts of data is not unique to CMUs or to project teams, but it is an issue widely encountered internally as well, amongst team members, who struggle with sending data to other colleagues (in the same office space or not) or to WB consultants, who most often are the ones using the data for analysis and deriving insights.
 
 **Country data management**
+
 CMU's project work make use, most of the times, of country specific official data, that is obtained from representatives of the GOV and various Ministries under a specific license that enables project teams to make use of the data for their respective project alone. Therefore, the usual process in which a team gets hold of the information required is: 1) identify which ministry body has the database needed; 2) discuss with the GOV representatives to understand the extent/quality of the data in order to subset the exact information needed 3) make a formal request to obtain the data 4) when available, go with an external drive to retrieve the data 5) start working
 The data discovery process is time-consuming, depending on the political stability and bureaucracy in each country. In spite of all the effort, there is no life for this data inside the WB repositories/archives, at the end of the project. This leads to a situation where the data is not easily discoverable to a new team joining the CMU, which has no knowledge of the information layers that can benefit their work and is forced to start the process all over. 
 
