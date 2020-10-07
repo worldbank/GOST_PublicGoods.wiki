@@ -113,5 +113,10 @@ The challenge around transferring big amounts of data is not unique to CMUs or t
 CMU's project work make use, most of the times, of country specific official data, that is obtained from representatives of the GOV and various Ministries under a specific license that enables project teams to make use of the data for their respective project alone. Therefore, the usual process in which a team gets hold of the information required is: 1) identify which ministry body has the database needed; 2) discuss with the GOV representatives to understand the extent/quality of the data in order to subset the exact information needed 3) make a formal request to obtain the data 4) when available, go with an external drive to retrieve the data 5) start working
 The data discovery process is time-consuming, depending on the political stability and bureaucracy in each country. In spite of all the effort, there is no life for this data inside the WB repositories/archives, at the end of the project. This leads to a situation where the data is not easily discoverable to a new team joining the CMU, which has no knowledge of the information layers that can benefit their work and is forced to start the process all over. 
 
+**Spatial data visualization at a country/regional level**
+- the need to visualize and access a limited number of foundational datasets that are useful cross-sectors and for all countries/regions; ideally with the option of performing basic spatial analysis and download the results as maps
+
+**Spatial data discovery: Inventory with most up-to-date available data from reputable sources**
+- latest data from UN agencies, universities, other NGO's - in one place, sorted per country
 
 
