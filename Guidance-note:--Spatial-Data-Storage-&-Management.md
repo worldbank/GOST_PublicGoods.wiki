@@ -100,6 +100,12 @@ This also comes with a significant security risk to each RAS activity, where the
 One such example is the current RAS project on Flood Management in Romania (P170989), the biggest RAS project in the history of the WB, valued at XXX $ . This project is an exclusive data driven project, where the team manages several contracts for big spatial data collection estimated at over 150 TB in size, consisting of Lidar data, DTM, DSM and exposure data which will be used for flood risk analysis and modelling. 
 The team needs a storage solution that would enable the external consultants to upload the collected data, from where other consultants can download the data to perform different spatial analysis and upload back the results and that will be a home for the data after the project is ended, to benefit other WB teams.
 
+**Transfer of large data files between team members**
+The challenge around transferring big amounts of data is not unique to CMUs or to project teams, but it is an issue widely encountered internally as well, amongst team members, who struggle with sending data to other colleagues (in the same office space or not) or to WB consultants, who most often are the ones using the data for analysis and deriving insights.
+
 **Country data management**
+CMU's project work make use, most of the times, of country specific official data, that is obtained from representatives of the GOV and various Ministries under a specific license that enables project teams to make use of the data for their respective project alone. Therefore, the usual process in which a team gets hold of the information required is: 1) identify which ministry body has the database needed; 2) discuss with the GOV representatives to understand the extent/quality of the data in order to subset the exact information needed 3) make a formal request to obtain the data 4) when available, go with an external drive to retrieve the data 5) start working
+The data discovery process is time-consuming, depending on the political stability and bureaucracy in each country. In spite of all the effort, there is no life for this data inside the WB repositories/archives, at the end of the project. This leads to a situation where the data is not easily discoverable to a new team joining the CMU, which has no knowledge of the information layers that can benefit their work and is forced to start the process all over. 
+
 
 
