@@ -60,7 +60,8 @@ End of project – what happens?
 Azure Data Lake 
 - search for final cost estimates -remember, there was a confusion in the calculations!
 
-**Box **
+**Box**
+
 Box is an external provider that offers a data storage solution enhanced with two additional products: boxShield and boxGovernance that come with the following features:
 * boxShields: enables classification-based access/ detects access abuse, compromised accounts and potential data theft
 * boxGovernance: rentention management of unstructured content/ legal holds to identify, preserve and export content.
