@@ -58,12 +58,28 @@ End of project – what happens?
 # Potential solutions (pros and cons)
 
 Azure Data Lake 
+- search for final cost estimates -remember, there was a confusion in the calculations!
 
-Box 
+**Box **
+Box is an external provider that offers a data storage solution enhanced with two additional products: boxShield and boxGovernance that come with the following features:
+* boxShields: enables classification-based access/ detects access abuse, compromised accounts and potential data theft
+* boxGovernance: rentention management of unstructured content/ legal holds to identify, preserve and export content.
+Box has several storage zones that can benefit your project: US, Canada, UK, Ireland, Germany, Japan, Singapore and Australia. Users can select a storage zone that is in the proximity of their project and can also change the zone at any time.
+
+The pricing options for box depend on the number of users and do not occur data transfer costs (upload/download). This makes it a cost-effective solution for projects that involve large data dumps or downloads.
+Below are the box quotes for a 3 year contract, for 3 levels of usage:
+- 50 users -> Total annual cost: $28.200
+- 100 users -> Total annual cost: $53.016
+- 150 users -> Total annual cost: $72.180
 
 OneDrive 
 
-Sharepoint site 
+**Sharepoint site** 
+-maximum size: 25TB
+- obtained through XYZ request
+- initial storage: 200GB
+- can one staff have more than 1 sharepoint site??!?!
+
 
 Actual costs 
 
