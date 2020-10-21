@@ -131,9 +131,16 @@ CMU's project work make use, most of the times, of country specific official dat
 The data discovery process is time-consuming, depending on the political stability and bureaucracy in each country. In spite of all the effort, there is no life for this data inside the WB repositories/archives, at the end of the project. This leads to a situation where the data is not easily discoverable to a new team joining the CMU, which has no knowledge of the information layers that can benefit their work and is forced to start the process all over. 
 
 **Spatial data visualization at a country/regional level**
-- the need to visualize and access a limited number of foundational datasets that are useful cross-sectors and for all countries/regions; ideally with the option of performing basic spatial analysis and download the results as maps
+
+Among countries and regions there seems to be a need for easier data discovery and visualization that is relevant to their geographic context. The datasets of interest can be split into two main categories:
+1. foundational datasets, meaning a limited number of basic geographic datasets that are useful cross-sectors, e.g land use/land cover, crop types, population distribution, road network, electricity access etc.
+2. country specific datasets obtained either from the client representatives or derived in past/current WB projects.
+
+While the WBG has solutions in place that satisfy parts of each requirement (DDH serves as a storage space for project derived data and the Geo Platform provides access to a limited number of foundational datasets), there is no user-friendly and intuitive solution available to CMUs or regional offices to take stock of all the geospatial data available to them to support their projects.
 
 **Spatial data discovery: Inventory with most up-to-date available data from reputable sources**
-- latest data from UN agencies, universities, other NGO's - in one place, sorted per country
+
+Linking to the previous point, one challenge noticed across the institution is that teams make use of different versions of the same foundational dataset in their work, of different spatial or temporal resolution, which, indubitably, leads to a discrepancy in the results. The WBG should push for preferred or "approved" state-of-the-art datasets by making available to the team the latest information layers from reputable sources (UN agencies, universities, other NGOs). 
+
 
 
