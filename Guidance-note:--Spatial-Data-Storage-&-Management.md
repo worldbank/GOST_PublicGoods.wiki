@@ -57,8 +57,19 @@ End of project – what happens?
 
 # Potential solutions (pros and cons)
 
-Azure Data Lake 
-- search for final cost estimates -remember, there was a confusion in the calculations!
+**Azure Data Lake** 
+some info on Azure -add ; why preferred ITS solution.
+This solutions includes charges for data upload and download. For an estimated storage need of 150 TB, the total annual cost amounts to $166.500, with the assumption of 10 complete downloads. A break-down of costs is below for Storage and Download of data:
+* Storage needed: 150 TB
+* Cost (GB/Month): $0.020
+* Cost (TB/Year): $240
+* Total Annual Cost for Storage: $36.000
+
+* Download Cost (GB): $0.087
+* Download Cost (150 TB): $13,050
+* Estimated number of full downloads: 10
+* Total Cost of Downloads (10 x 150TB): $130,500
+
 
 **Box**
 
