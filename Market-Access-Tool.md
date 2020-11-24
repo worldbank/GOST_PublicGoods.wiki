@@ -83,7 +83,7 @@ The function can be ‘calibrated’ by selecting lambda in the following fashio
 
 _If I want demand to halve every t minutes of travel time, I should set lambda to:_
 
-     λ = ln2 / (60 × t )
+     λ = ln(1/2) / (60 × t )
 
 Selecting various values of ‘t’ sets various ‘interpretable’ values for lambda, which can then be used in the Market Potential code. 
 
